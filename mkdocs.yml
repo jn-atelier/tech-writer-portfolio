@@ -1,0 +1,55 @@
+site_name: JNAtelier
+theme:
+  name: material
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    logo: material/book-open-page-variant
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue grey
+      accent: light blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+
+nav:
+  - About Me: index.md
+  - Portfolio: portfolio.md
+  - ClearLedger Docs:
+      - System Overview: clear-ledger/index.md
+      - Getting Started: clear-ledger/getting-started.md
+      - How-To Guides:
+          - Add a New Entry: clear-ledger/how-to/add-entry.md
+          - Edit or Delete an Entry: clear-ledger/how-to/manage-entries.md
+          - Manage Categories: clear-ledger/how-to/categories.md
+          - Filter, Sort & Search: clear-ledger/how-to/filter-search.md
+          - Export Data: clear-ledger/how-to/export-data.md
+          - View Reports: clear-ledger/how-to/reports.md
+      - Technical Reference: clear-ledger/reference.md
+      - Architecture: clear-ledger/architecture.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search
+  - glightbox
