@@ -1,4 +1,5 @@
 site_name: JNAtelier
+site_url: https://github.io
 theme:
   name: material
   font:
