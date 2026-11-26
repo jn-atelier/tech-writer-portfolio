@@ -32,6 +32,7 @@ nav:
       - System Overview: clear-ledger/index.md
       - Getting Started: clear-ledger/getting-started.md
       - How-To Guides:
+          - Overview: clear-ledger/how-to/index.md
           - Add a New Entry: clear-ledger/how-to/add-entry.md
           - Edit or Delete an Entry: clear-ledger/how-to/manage-entries.md
           - Manage Categories: clear-ledger/how-to/categories.md

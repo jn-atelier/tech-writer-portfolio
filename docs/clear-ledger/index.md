@@ -31,7 +31,6 @@ Provides quick access to all core modules of the application:
 
 ![ClearLedger top navigation bar showing five tabs: Expenses (currently active), Income, Admin, Analysis, and Preferences](../assets/images/clear-ledger/navigation-bar.png){ style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);" }
 
-
 ### Table Action Buttons
 
 Allow you to unlock editing, filter records, export data, and customize the table layout:
@@ -44,7 +43,6 @@ Allow you to unlock editing, filter records, export data, and customize the tabl
 * **Reset View** — restores the default column order, width, and sorting.
 
 ![ClearLedger table action toolbar with six buttons: Editing Locked, Show Filters, Clear Filters, Export, Columns, and Reset View](../assets/images/clear-ledger/table-actions.png){ style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);" }
-
 
 ### Row Action Buttons
 
