@@ -1,5 +1,6 @@
 site_name: JNAtelier
 site_url: https://github.io
+copyright: Copyright &copy; 2026 Justyna (JNAtelier) — Built with Material for MkDocs
 theme:
   name: material
   font:
@@ -23,7 +24,14 @@ theme:
   features:
     - navigation.tabs
     - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
     - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
 
 nav:
   - About Me: index.md

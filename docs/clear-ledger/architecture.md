@@ -1,26 +1,68 @@
-# ClearLedger — Architecture & Roadmap
+# ClearLedger — System Architecture (v3)
 
-This page outlines the high-level technical architecture of **ClearLedger** and documents key structural improvements planned for the upcoming **v3** release.
-
----
-
-## 1. Current Architecture (v2)
-
-* **Frontend / UI:** Desktop GUI built in Python using **Qt (PyQt / PySide)** with custom QSS styling for low-contrast, eye-friendly ergonomics.
-* **Data Storage:** Local relational database (**SQLite**) keeping all financial records offline on the user's machine.
-* **Bilingual Model (Legacy):** Dual-column schema storing English and Japanese labels side-by-side (`Description (EN)` / `説明 (日本語)`).
+This page describes the technical architecture of **ClearLedger v3**, covering its layered Python/PyQt6 structure, Single-ID bilingual localization model, and enterprise-grade local security.
 
 ---
 
-## 2. Planned Refactoring for v3 (Localization & UI Simplification)
+## 1. Layered Architecture Overview
 
-### Problem Statement
-Displaying dual-language columns simultaneously in operational tables creates visual clutter, increases horizontal scrolling, and limits scalability to additional languages.
+ClearLedger is built as a local-first desktop application in **Python 3.12+** and **PyQt6**, organized into five decoupled layers:
 
-### Planned Solution (Single-ID Localization)
-In **ClearLedger v3**, the database and UI will migrate to a unified **Single-ID localization model**:
+```text
+ClearLedger/
+├── core/
+│   ├── security/           # Argon2id password hashing, DPAPI + Fernet + SQLCipher keys, RBAC session
+│   ├── localization/       # JSON UI i18n loader & background Argos Translate service
+│   ├── validation/         # Schema-aware RowValidator, ChangesValidator & SanityChecker
+│   ├── exporter.py         # Unified CSV (UTF-8 BOM) & PDF (NotoSansJP) export engine
+│   ├── fk_maps.py          # Foreign-key lookup & company-to-tax-code mapping
+│   ├── formatting.py       # Locale-aware currency formatting & transaction fingerprinting
+│   └── schema.py           # Declarative column definitions for operational and admin tables
+├── data/
+│   ├── api/                # User preference persistence API
+│   ├── cache/              # In-memory lookup caches (categories, companies, currencies, tax, users)
+│   └── crud/               # Parameterized SQLite/SQLCipher repositories
+├── database/
+│   ├── database_manager.py # Connection lifecycle, WAL mode, encrypted backups & restore
+│   ├── db_config.py        # SQLCipher driver setup & automatic plaintext-to-AES migration
+│   └── setup.py            # V3 relational schema creation & initial currency seeding
+├── ui/
+│   ├── table/              # GenericTableModel, TableModelPresenter, sort/validation helpers, TableView
+│   ├── table_mixins/       # Modular mixins (clipboard, delegates, export, filters, pagination, reload, reset, save)
+│   ├── delegates/          # Custom cell editors (calendar date picker, live currency input, searchable FK dropdowns)
+│   ├── dialogs/            # Login/Setup, Change Password, Translation Editor, Validation Center dialogs
+│   └── widgets/            # Custom flat calendar, date range picker, animated notifications
+└── views/
+    ├── shell/              # AppShell main window, top navigation bar, session header & cache sync
+    ├── admin/              # Metadata management & diagnostic tools (Validation Center, Log Viewer)
+    ├── analysis/           # KPI dashboard, Matplotlib charts, audit tables & controller
+    ├── log_viewer/         # Threaded log viewer with level, category & date-range filtering
+    └── preferences/        # Per-user settings & self-service password management
+```
 
-* **Cleaner Table Schema:** Operational tables (**Expenses** and **Income**) will display a single set of columns (`Description`, `Category`, `Company`) instead of duplicated bilingual columns.
-* **Centralized Language Control:** Switching the language in **Preferences** will dynamically render system labels and mapped metadata in the selected language.
-* **Database Migration:** Existing dual-language records will be migrated into normalized reference tables linked by a single `ID`, supporting both automated translation libraries and manual user overrides.
-* **Admin Environment Switcher:** A built-in database switcher in the **Admin** view will allow seamless toggling between production and test/demo databases without modifying source code.
+---
+
+## 2. Single-ID Bilingual Localization Model
+
+In **v3**, ClearLedger replaced legacy dual-language columns (`Description (EN)` / `説明 (日本語)`) with a normalized **Single-ID localization architecture**:
+
+* **Canonical Storage:** Operational tables (`expense`, `income`) and reference dictionaries (`category`, `company`, `company_tax_code`) store a single canonical text value per field alongside a user-configured **Primary Database Language** (`db_primary_lang`).
+* **Translation Memory (`translation` table):** Secondary-language translations are stored in a dedicated table keyed by `(entity_type, entity_id, field_name, target_lang)` with SHA-256 `source_hash` tracking and an `is_manual` flag.
+* **Non-Blocking Offline Translation:** When a record lacks a translation in the active UI language (`en` or `ja`), `TranslationService` checks the in-memory Translation Memory cache first and, if needed, dispatches an offline neural translation request to a persistent **Argos Translate** worker subprocess without blocking the PyQt6 UI thread.
+* **Manual Overrides & Secondary-Language Editing:**
+  * Right-clicking any translatable cell or foreign-key reference opens the **Edit Translations (EN / JA)** dialog to save manual translations (`is_manual = 1`), which are preserved across automatic invalidations.
+  * Editing a cell while viewing the app in a secondary UI language queues the edit in `_pending_translations` and saves it as a manual translation without overwriting the canonical source column.
+
+---
+
+## 3. Security & Cryptography Architecture
+
+ClearLedger implements defense-in-depth protection for multi-user local installations:
+
+* **Full Database Encryption at Rest (`SQLCipher 4`):** The entire SQLite database file is encrypted using **AES-256** (`PRAGMA key`). On startup, `ensure_database_encrypted()` detects any unencrypted SQLite header (`SQLite format 3\x00`), creates a safety backup, and migrates the database in-place via `sqlcipher_export`.
+* **OS-Bound Key Management (`Windows DPAPI`):** The 256-bit database encryption key (`.db.key`) and backup encryption key (`.backup.key`) are stored outside the application repository in `%LOCALAPPDATA%\BudgetApp\` and encrypted using **Windows DPAPI** (`CryptProtectData`), binding key decryption to the active Windows user profile.
+* **Double-Encrypted Automated Backups:** Every database commit and application startup/shutdown triggers `DatabaseManager.auto_backup()`, creating an encrypted SQLCipher snapshot wrapped in **Fernet** (`AES-128-CBC + HMAC-SHA256`) with automatic retention pruning (latest 30 backups).
+* **Authentication & RBAC:**
+  * Passwords are hashed using **Argon2id** (`time_cost=3`, `memory_cost=65536`, `parallelism=4`) with automatic parameter rehash upgrades (`needs_rehash`).
+  * First-run launches open the **Admin Setup Wizard** rather than relying on hardcoded default credentials.
+  * Role-based access control separates **`admin`** users (full access to user accounts, global settings, and system logs) from **`user`** accounts (operational tables, analytics, and personal preferences).

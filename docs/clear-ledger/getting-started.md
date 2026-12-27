@@ -1,54 +1,81 @@
 # ClearLedger — Getting Started
 
-This guide helps you install **ClearLedger**, complete the initial workspace setup, and navigate the core interface.
-
-Once you finish these steps, explore the **How-To Guides** to learn how to record and analyze your finances.
+This guide walks you through installing **ClearLedger v3**, creating your administrator account on first launch, and navigating the workspace.
 
 ---
 
-## 1. Installation
+1. Clone the repository and open the project directory:
 
-!!! info "Distribution & Packaging in Progress"
-    ClearLedger is currently in active development ahead of its **v3** release. Pre-built Windows installers (including Microsoft Store distribution) are planned for upcoming releases.
+   ```bash
+   git clone https://github.com
+   cd modern-finance-manager
+   ```
 
-To install and launch ClearLedger on Windows:
+2. Create and activate a virtual environment, then install dependencies:
 
-1. Download the **ClearLedger** installer package (or run the application from source in your Python environment).
-2. Launch **ClearLedger**.
-3. If prompted by Windows Defender SmartScreen on first launch, confirm that you want to run the application.
+   ```bash
+   python -m venv .venv
+   # Windows (PowerShell):
+   .venv\Scripts\Activate.ps1
+   # Windows (Git Bash):
+   source .venv/Scripts/activate
+
+   pip install -r requirements.txt
+   ```
+
+3. Start the application:
+
+   ```bash
+   python main.py
+   ```
+
+!!! info "Automatic Database Encryption"
+    On first launch, ClearLedger automatically initializes an **AES-256 encrypted SQLCipher database** (`database/finance_tracker.db`) and stores your DPAPI-protected encryption keys in `%LOCALAPPDATA%\BudgetApp\`.
 
 ---
 
-## 2. First-Time Setup
+## 2. First-Run Admin Setup & Authentication
 
-When you open ClearLedger for the first time, configure your workspace defaults in the **Preferences** tab:
+When launching ClearLedger with a fresh database:
+
+1. The **Create Account** dialog opens automatically with the username pre-filled as **`admin`**.
+2. Enter a strong password (minimum **8 characters**, no leading or trailing spaces) and confirm it.
+3. Click **Create Account**. The first registered account is automatically assigned the **`admin`** role and seeded with default preferences matching your system locale.
+
+!!! tip "Adding Additional Users"
+    To create a second household or team account, either click **Need an account? Register** on the login screen (which creates a **`user`** role account) or add a user row in **Admin → Users** (the new user will be prompted to set their own password on first sign-in).
+
+---
+
+## 3. Initial Workspace Configuration
+
+After signing in, configure your personal defaults in **Preferences**:
 
 1. Click **Preferences** in the top navigation bar.
-2. Select your **Default Currency** (e.g., `PLN`, `JPY`, `USD`).
-3. Choose your preferred interface **Language** (`English` or `日本語`).
-4. Set your **Default Startup View** (the tab that opens automatically on launch) and **Theme**.
-5. Click **Save Preferences** at the bottom of the screen.
+2. Choose your **Default Currency** (`JPY`, `PLN`, `USD`, `EUR`, or custom currencies added in Admin).
+3. Select your interface **Language** (`English` or `日本語`).
+4. Set your **Primary Database Language** (the canonical language stored in main text columns).
+5. Select your **Default Startup View** and click **Save Preferences**.
 
-!!! tip "Configure Categories Before Adding Records"
-    Before recording your first transaction, open the **Admin** tab to review or customize your **Categories**, **Companies**, and **Currencies**.
-
----
-
-## 3. Basic Navigation
-
-ClearLedger is organized into five main tabs accessible from the top navigation bar:
-
-* **Expenses** — record, edit, filter, and export outgoing costs.
-* **Income** — record, edit, filter, and export incoming payments.
-* **Admin** — manage dropdown metadata (**Categories**, **Companies**, **Users**, **User Settings**, **Currencies**) and access diagnostic tools (**Validation Center**, **Log Viewer**).
-* **Analysis** — view read-only KPI summaries (**Income**, **Expenses**, **Balance**), charts, financial audits, and payee insights.
-* **Preferences** — customize global currency, language, startup view, and display theme.
+!!! tip "Set Up Categories & Companies First"
+    Before adding transactions, open **Admin** to define your **Categories** (`expense`, `income`, `both`, or `analysis`) and **Companies** along with their **Tax Codes**.
 
 ---
 
-## 4. Next Steps
+## 4. Core Navigation
 
-Now that your workspace is ready, continue to:
+The top navigation bar provides instant access to five modules:
 
-* [**System Overview**](index.md) — detailed walkthrough of the ClearLedger interface, toolbars, and views.
-* [**Technical Reference**](reference.md) — complete field definitions, user actions, and validation rules.
+* **Expenses** — record, edit, duplicate, filter, and export outgoing transactions.
+* **Income** — record, edit, duplicate, filter, and export incoming payments.
+* **Admin** — manage **Categories**, **Companies** (with Tax Codes), **Users**, **User Settings**, and **Currencies**, plus diagnostic tools (**Validation Center** and **Log Viewer**).
+* **Analysis** — explore read-only KPI cards, interactive charts, monthly summary tables, anomaly alerts, and payee insights.
+* **Preferences** — manage your currency, language, startup view, and account password (**Change Password…**).
+
+---
+
+## 5. Next Steps
+
+* [**System Overview**](index.md) — detailed tour of the ClearLedger interface, toolbars, and localization features.
+* [**How-To Guides**](how-to/index.md) — step-by-step instructions for daily workflows.
+* [**Technical Reference**](reference.md) — complete field schemas, validation rules, shortcuts, and error codes.
