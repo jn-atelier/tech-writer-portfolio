@@ -2,7 +2,17 @@
 
 This page describes the technical architecture of **ClearLedger v3**, covering its layered Python/PyQt6 structure, Single-ID bilingual localization model, and enterprise-grade local security.
 
----
+## Product Evolution (Excel → v1 → v2 → v3)
+
+ClearLedger evolved across four distinct iterations as functional, localization, and security requirements grew:
+
+| Stage | Stack & Architecture | Key Limitations Solved |
+| :--- | :--- | :--- |
+| **Prototype (v0)** | **Microsoft Excel** | Initial personal budget tracker; hit hard limits with relational lookups, multi-currency rules, and cross-table validation. |
+| **v1 (Desktop MVP)** | **Python + Tkinter (`ttk`) + SQLite** | Introduced a relational SQLite database and basic CRUD forms, but lacked rich inline table editing, multi-column filtering, and modern styling. |
+| **v2 (Reactive UI)** | **Python + PyQt6 + SQLite** | Migrated to `QAbstractTableModel` / `QSortFilterProxyModel`, modular mixins, custom delegates, Matplotlib dashboards, and side-by-side EN/JP columns. |
+| **v3 (Enterprise Local-First)** | **Python 3.12 + PyQt6 + SQLCipher (AES-256) + Argon2id** | Replaced dual-language columns with **Single-ID Translation Memory**, added multi-user **RBAC authentication**, **Windows DPAPI** key protection, and **AES-256** database encryption at rest. |
+
 
 ## 1. Layered Architecture Overview
 
@@ -40,7 +50,6 @@ ClearLedger/
     └── preferences/        # Per-user settings & self-service password management
 ```
 
----
 
 ## 2. Single-ID Bilingual Localization Model
 
@@ -53,7 +62,6 @@ In **v3**, ClearLedger replaced legacy dual-language columns (`Description (EN)`
   * Right-clicking any translatable cell or foreign-key reference opens the **Edit Translations (EN / JA)** dialog to save manual translations (`is_manual = 1`), which are preserved across automatic invalidations.
   * Editing a cell while viewing the app in a secondary UI language queues the edit in `_pending_translations` and saves it as a manual translation without overwriting the canonical source column.
 
----
 
 ## 3. Security & Cryptography Architecture
 

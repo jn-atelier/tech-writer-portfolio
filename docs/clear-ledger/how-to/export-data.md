@@ -2,7 +2,6 @@
 
 This guide explains how to export filtered and customized table views to external **CSV** or **PDF** files in **ClearLedger v3**.
 
----
 
 ## Purpose
 
@@ -13,7 +12,6 @@ Generate clean, portable reports from **Expenses**, **Income**, **Admin**, or **
 * The table you want to export contains at least one visible row.
 * *(Optional)* Apply any desired column filters (`Ctrl+F`) and hide unneeded columns via **Columns** (`Ctrl+Shift+C`) before exporting.
 
----
 
 ## Steps
 
@@ -24,7 +22,6 @@ Generate clean, portable reports from **Expenses**, **Income**, **Admin**, or **
 3. Enter a file name (or keep the timestamped default `export_YYYYMMDD_HHMMSS`) and click **Save**.
 4. If the target file already exists, confirm whether you want to overwrite it.
 
----
 
 ## Expected Result
 

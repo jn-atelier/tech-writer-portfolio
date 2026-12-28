@@ -2,7 +2,6 @@
 
 This reference provides detailed field definitions, supported user actions, keyboard shortcuts, system behaviour rules, and validation error messages for **ClearLedger v3**.
 
----
 
 ## 1. Field Definitions
 
@@ -78,7 +77,6 @@ The **Companies** admin view joins `company` with `company_tax_code` so merchant
 | **Decimal Places** | `decimal_places` | Integer | Number of fractional digits (`0–4`; `0` for `JPY`). | Yes |
 | **Updated At** | `updated_at` | Timestamp | Last modification timestamp. | Auto |
 
----
 
 ## 2. User Actions & Keyboard Shortcuts
 
@@ -113,7 +111,6 @@ The **Companies** admin view joins `company` with `company_tax_code` so merchant
 * **Financial Audit:** Review automated anomaly alerts (`Spending Spike`, `Budget Exceeded`, `Income Drop`) with read-only filtering.
 * **Payee Insights:** Analyze transaction counts, total cash flow, last interaction dates, and relationship direction (`expense`, `income`, `both`) per company.
 
----
 
 ## 3. System & Validation Rules
 
@@ -144,7 +141,6 @@ The **Companies** admin view joins `company` with `company_tax_code` so merchant
   * Standard **`user`** accounts cannot view or modify `Users`, `User Settings`, or the `Log Viewer`.
 * **Encryption at Rest:** Database files (`SQLCipher 4` AES-256) and backup archives (`Fernet` AES-128-CBC + HMAC-SHA256) rely on **Windows DPAPI**-protected keys stored in `%LOCALAPPDATA%\BudgetApp\`.
 
----
 
 ## 4. Validation & System Messages
 

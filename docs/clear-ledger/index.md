@@ -7,13 +7,14 @@ This overview introduces the main interface, workspace modules, and localization
 !!! info "Field Schemas & Validation Rules"
     Looking for exact column definitions, keyboard shortcuts, and validation constraints? See the [Technical Reference](reference.md).
 
----
 
 ## 1. Main Interface Overview
 
 After signing in, the **AppShell** window presents a unified workspace with a top navigation bar, session badge (`👤 username` + **Log Out**), notification banner area, and active view container:
 
 ### Navigation Bar
+
+![Top Navigation Bar](../assets/images/clear-ledger/navigation-bar.png)
 
 Provides one-click switching between all five application modules:
 
@@ -24,6 +25,8 @@ Provides one-click switching between all five application modules:
 * **Preferences** — customize user-scoped settings and update your password.
 
 ### Table Action Toolbar
+
+![Table Action Toolbar](../assets/images/clear-ledger/table-actions.png)
 
 Every operational and administrative table shares a consistent top action bar:
 
@@ -36,6 +39,8 @@ Every operational and administrative table shares a consistent top action bar:
 
 ### Row Action Toolbar
 
+![Row Action Toolbar](../assets/images/clear-ledger/row-actions.png)
+
 Unlocking a table (**Editing Unlocked**) reveals the row-level action bar below:
 
 * **Save** — validates all modified and new rows (including cross-table rules) and commits changes to the encrypted database.
@@ -43,7 +48,10 @@ Unlocking a table (**Editing Unlocked**) reveals the row-level action bar below:
 * **Delete** — deletes selected rows (and cleans up associated translations).
 * **Discard** — reverts all unsaved cell edits and removes unpersisted new rows.
 
----
+### Data Grid & Inline Editing
+
+![Data Table View](../assets/images/clear-ledger/table-view.png)
+
 
 ## 2. Operational Views (Expenses & Income)
 
@@ -54,7 +62,10 @@ Unlocking a table (**Editing Unlocked**) reveals the row-level action bar below:
 * **Row Duplication (`Ctrl+C` / `Ctrl+V`):** Copying a row captures both its field values and any cached EN/JA translations; pasting in edit mode creates a new row dated today with translations intact.
 * **Context-Menu Translation Editor:** Right-clicking any translatable cell (**Description**, **Notes**) or dictionary reference (**Category**, **Company**) lets you inspect or override **English** and **Japanese** translations directly.
 
----
+![Expenses View](../assets/images/clear-ledger/expenses-view.png)
+
+![Income View](../assets/images/clear-ledger/income-view.png)
+
 
 ## 3. Configuration View (Admin)
 
@@ -65,7 +76,10 @@ The **Admin** view centralizes reference data and system diagnostics:
 * **Validation Center:** Runs full-table validation across any selected combination of operational and configuration tables and generates an exportable report (`.txt` or `.csv`).
 * **Log Viewer:** Streams color-coded application logs (`DEBUG`, `INFO`, `WARNING`, `ERROR`) with live search, category checkboxes, date-range loading, and auto-refresh.
 
----
+![Admin Categories View](../assets/images/clear-ledger/admin-panel-1.png)
+
+![Admin Companies & Tax Codes View](../assets/images/clear-ledger/admin-panel-2.png)
+
 
 ## 4. Reporting View (Analysis)
 
@@ -76,7 +90,8 @@ The **Analysis** view provides read-only financial intelligence organized into f
 * **Financial Audit** — flags spending spikes (`> 2.5x` category average), budget overruns, and income drops (`< 40%` category average) with KPI outlier badges.
 * **Payee Insights** — aggregates transaction frequency, total cash flow, last interaction date, and relationship direction (`expense`, `income`, `both`) per company.
 
----
+![Analysis Dashboard View](../assets/images/clear-ledger/analysis-view.png)
+
 
 ## 5. User Preferences View (Preferences)
 
@@ -88,3 +103,5 @@ Settings in **Preferences** are stored per user (`user_setting` table) and persi
 * **Default Startup View** — chooses which module opens automatically after sign-in.
 * **Theme & Auto-Refresh** — configures display theme and table refresh behavior.
 * **Security (`Change Password…`)** — allows any authenticated user to update their own Argon2id password after verifying their current password.
+
+![Preferences View](../assets/images/clear-ledger/preferences-view.png)

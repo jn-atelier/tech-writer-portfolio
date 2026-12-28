@@ -2,7 +2,6 @@
 
 This guide describes how to configure **Categories**, **Companies**, **Tax Codes**, and **Currencies** in the **Admin** view of **ClearLedger v3**.
 
----
 
 ## Purpose
 
@@ -13,7 +12,6 @@ Maintain the centralized reference dictionaries used by dropdowns and validation
 * You are signed in and open the **Admin** tab from the top navigation bar.
 * Note that **`admin`** users can manage all five tables (`Categories`, `Companies`, `Users`, `User Settings`, `Currencies`), while standard **`user`** accounts can manage `Categories`, `Companies`, and `Currencies`.
 
----
 
 ## Manage Categories
 
@@ -27,7 +25,6 @@ Maintain the centralized reference dictionaries used by dropdowns and validation
    * `analysis` — reserved for analytical groupings.
 5. Click **Save**. Dropdown lists in **Expenses** and **Income** refresh automatically.
 
----
 
 ## Manage Companies & Tax Codes
 
@@ -39,7 +36,6 @@ Maintain the centralized reference dictionaries used by dropdowns and validation
 !!! warning "Changing Category or Company Type"
     ClearLedger prevents changing a category or company `Type` from `both` to `expense` or `income` if existing transactions in the opposite table still reference that record.
 
----
 
 ## Manage Currencies
 
@@ -47,7 +43,6 @@ Maintain the centralized reference dictionaries used by dropdowns and validation
 2. Unlock editing (`Ctrl+E`) to add or adjust ISO **Code**, **Name**, **Symbol**, **Decimal Separator**, **Thousand Separator**, and **Decimal Places** (`0–4`).
 3. Click **Save** and select the currency in **Preferences → Default Currency** if desired.
 
----
 
 ## Expected Result
 

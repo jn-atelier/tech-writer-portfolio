@@ -4,7 +4,6 @@ These guides provide step-by-step instructions for completing common tasks in **
 
 Each guide focuses on a single workflow and explains exact preconditions, UI actions, keyboard shortcuts, and expected outcomes.
 
----
 
 ## Available Guides
 
@@ -15,7 +14,6 @@ Each guide focuses on a single workflow and explains exact preconditions, UI act
 * [**Export Data**](export-data.md) — export filtered and visible table columns to **CSV** (UTF-8 BOM) or **PDF** (with Japanese font support).
 * [**View Reports**](reports.md) — analyze KPI summaries, interactive charts, monthly matrices, anomaly alerts, and payee insights in **Analysis**.
 
----
 
 ## Related Topics
 

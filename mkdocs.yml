@@ -1,6 +1,13 @@
 site_name: JNAtelier
 site_url: https://github.io
+site_description: Technical Documentation, Product Case Studies & Quality Assurance Portfolio by Justyna (JNAtelier).
+site_author: Justyna (JNAtelier)
 copyright: Copyright &copy; 2026 Justyna (JNAtelier) — Built with Material for MkDocs
+
+repo_name: jn-atelier/tech-writer-portfolio
+repo_url: https://github.com/jn-atelier/tech-writer-portfolio
+edit_uri: edit/main/docs/
+
 theme:
   name: material
   font:
@@ -8,6 +15,7 @@ theme:
     code: JetBrains Mono
   icon:
     logo: material/book-open-page-variant
+    repo: fontawesome/brands/github
   palette:
     - scheme: default
       primary: blue grey
@@ -24,14 +32,24 @@ theme:
   features:
     - navigation.tabs
     - navigation.sections
+    - navigation.path
+    - navigation.indexes
     - navigation.top
     - navigation.footer
     - search.suggest
     - search.highlight
     - content.code.copy
+    - content.action.edit
 
 extra_css:
   - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/jn-atelier
+    - icon: fontawesome/brands/linkedin
+      link: https://linkedin.com # <-- Podmień na swój dokładny link do LinkedIn
 
 nav:
   - About Me: index.md
@@ -40,7 +58,7 @@ nav:
       - System Overview: clear-ledger/index.md
       - Getting Started: clear-ledger/getting-started.md
       - How-To Guides:
-          - Overview: clear-ledger/how-to/index.md
+          - clear-ledger/how-to/index.md
           - Add a New Entry: clear-ledger/how-to/add-entry.md
           - Edit or Delete an Entry: clear-ledger/how-to/manage-entries.md
           - Manage Categories: clear-ledger/how-to/categories.md
@@ -56,6 +74,9 @@ markdown_extensions:
   - md_in_html
   - tables
   - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
@@ -63,3 +84,4 @@ markdown_extensions:
 plugins:
   - search
   - glightbox
+  - social

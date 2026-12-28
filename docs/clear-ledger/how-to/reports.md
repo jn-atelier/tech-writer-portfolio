@@ -2,7 +2,6 @@
 
 This guide explains how to explore visual dashboards, monthly breakdown tables, anomaly alerts, and payee statistics in the **Analysis** view of **ClearLedger v3**.
 
----
 
 ## Purpose
 
@@ -13,7 +12,6 @@ Review aggregated income, expenses, net balance trends, budget adherence, and ve
 * You have recorded transactions in **Expenses** and/or **Income**.
 * Click **Analysis** in the top navigation bar.
 
----
 
 ## 1. Dashboard (KPIs & Interactive Charts)
 
@@ -22,7 +20,6 @@ Review aggregated income, expenses, net balance trends, budget adherence, and ve
 3. Hover over slices in the **Expenses Structure** donut chart or data points in the **Balance Trend** line chart to inspect exact values and percentages.
 4. Click the expand icon (`↗`) in the top-right corner of either chart card to open the chart in a resizable **Detached Chart Window** with an interactive category breakdown table or full historical timeline.
 
----
 
 ## 2. Monthly Summary Tables
 
@@ -32,7 +29,6 @@ Review aggregated income, expenses, net balance trends, budget adherence, and ve
    * **Monthly Balance Summary** — monthly income, expenses, net surplus/deficit badge, and running cumulative balance.
 2. Scroll horizontally across months while the first label column remains frozen on the left for easy reading.
 
----
 
 ## 3. Financial Audit (Anomaly Detection)
 
@@ -44,7 +40,6 @@ Review aggregated income, expenses, net balance trends, budget adherence, and ve
    * **Income Drop** — income entry falling below `40%` of the category's historical average.
 4. Click **Show Filters** (`Ctrl+F`) to filter alerts by date range, category, company, or alert type.
 
----
 
 ## 4. Payee Insights
 
@@ -52,7 +47,6 @@ Review aggregated income, expenses, net balance trends, budget adherence, and ve
 2. Review top summary cards for **Total Payees**, **Top Expense Spot**, and **Top Income Source**.
 3. Inspect the table for each company's relationship direction (`expense`, `income`, or `both`), total transaction count, cumulative money flow, last interaction date, and activity status (`Regular Location`, `Two-way Cashflow`, `Occasional Visit`, `Inactive / Dormant`).
 
----
 
 ## Expected Result
 

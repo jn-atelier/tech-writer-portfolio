@@ -2,7 +2,6 @@
 
 This guide explains how to narrow down large transaction tables and customize column layouts in **ClearLedger v3**.
 
----
 
 ## Purpose
 
@@ -12,7 +11,6 @@ Locate specific transactions quickly using multi-column semantic filters, date-r
 
 * You are on any table view (**Expenses**, **Income**, **Admin**, **Financial Audit**, or **Payee Insights**).
 
----
 
 ## Filter Records by Column
 
@@ -24,7 +22,6 @@ Locate specific transactions quickly using multi-column semantic filters, date-r
 3. Combine multiple column filters simultaneously; pagination updates automatically to reflect the matching subset.
 4. Click **Clear Filters** in the toolbar to remove all active filters and restore the full dataset.
 
----
 
 ## Sort & Customize Columns
 
@@ -32,7 +29,6 @@ Locate specific transactions quickly using multi-column semantic filters, date-r
 * **Show / Hide Columns:** Click **Columns** (`Ctrl+Shift+C`) to toggle visibility for individual columns.
 * **Reset Table Layout:** Click **Reset View** (`Ctrl+Shift+R`) to restore default column widths, visibility, order, sorting, and pagination without discarding unsaved data changes.
 
----
 
 ## Expected Result
 

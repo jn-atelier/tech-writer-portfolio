@@ -5,7 +5,6 @@ This procedure explains how to create single or multiple new expense or income r
 !!! note "UI Screenshots Notice"
     Step-by-step screenshots for this workflow are being refreshed for the **ClearLedger v3** Single-ID interface. All button labels and workflow steps below reflect the current release.
 
----
 
 ## Purpose
 
@@ -16,7 +15,6 @@ Record and persist one or more new transactions in the **Expenses** or **Income*
 * You are signed in and viewing either the **Expenses** or **Income** tab.
 * Required **Categories** and **Companies** are already configured in the **Admin** view (see [Technical Reference](../reference.md#1-field-definitions)).
 
----
 
 ## Method A: Add Blank Rows
 
@@ -27,7 +25,6 @@ Record and persist one or more new transactions in the **Expenses** or **Income*
 5. Fill in all required fields (**Date**, **Amount**, **Category**, and **Company**) along with optional fields (**Description**, **Invoice No.**, **Notes**). Selecting a **Company** automatically populates its mapped **Tax Code**.
 6. Click **Save** in the row action toolbar to validate and commit your new records.
 
----
 
 ## Method B: Duplicate an Existing Row (`Ctrl+C` / `Ctrl+V`)
 
@@ -36,7 +33,6 @@ Record and persist one or more new transactions in the **Expenses** or **Income*
 3. A duplicated row appears at the top of the table with **Date** set to today and **ID** cleared.
 4. Adjust the amount or description if needed and click **Save**.
 
----
 
 ## Expected Result
 

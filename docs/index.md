@@ -29,12 +29,15 @@ I combine **Docs-as-Code engineering** (Git, Markdown, Material for MkDocs, CI/C
 ## What I Build & Document
 
 ### :material-file-document-edit-outline: Technical Documentation & Information Architecture
+
 I structure documentation around real user workflows—separating quickstarts, task-oriented how-to procedures, conceptual overviews, and strict technical references so users and developers find answers immediately.
 
 ### :material-source-branch: Docs-as-Code & Automated Publishing
+
 I treat documentation with the same rigor as application code: version-controlled in Git, validated with `markdownlint` and `mkdocs build --strict`, and automatically deployed through GitHub Actions.
 
 ### :material-application-brackets-outline: Python Desktop Software Engineering
+
 I build modular desktop applications in **Python 3.12** and **PyQt6**, applying clean layered architecture, schema-driven validation, encrypted local storage, and automated `pytest` suites.
 
 ---

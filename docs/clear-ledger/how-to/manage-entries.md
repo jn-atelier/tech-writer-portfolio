@@ -2,7 +2,6 @@
 
 This guide explains how to update existing transactions, manage manual EN/JA translations, discard unsaved edits, or permanently delete records in **ClearLedger v3**.
 
----
 
 ## Purpose
 
@@ -12,7 +11,6 @@ Modify existing financial entries, customize bilingual translations, or remove o
 
 * You are signed in and viewing **Expenses**, **Income**, or an editable **Admin** configuration table.
 
----
 
 ## Edit an Existing Record
 
@@ -24,7 +22,6 @@ Modify existing financial entries, customize bilingual translations, or remove o
 !!! tip "Editing in a Secondary UI Language"
     When your UI **Language** differs from your **Primary Database Language**, editing a translatable cell (**Description** or **Notes**) saves your input as a manual translation in the `translation` table without overwriting the canonical text in the main database column.
 
----
 
 ## Edit Manual EN / JA Translations
 
@@ -33,7 +30,6 @@ Modify existing financial entries, customize bilingual translations, or remove o
 3. Review the read-only **Source text** at the top and enter or adjust the manual **English** and **Japanese** translations below.
 4. Click **Save Translation**. Manual translations (`is_manual = 1`) take priority over automatic neural translations and are preserved across cache reloads.
 
----
 
 ## Delete Selected Records
 
@@ -41,7 +37,6 @@ Modify existing financial entries, customize bilingual translations, or remove o
 2. Select one or more rows in the table (hold `Ctrl` or `Shift` to select multiple rows).
 3. Click **Delete** in the row action toolbar.
 
----
 
 ## Expected Result
 

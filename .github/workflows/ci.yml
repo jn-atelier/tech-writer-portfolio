@@ -1,18 +1,16 @@
-name: Build & Deploy Docs
+name: Docs Quality Gate (CI)
 
 on:
-  push:
-    branches:
-      - main
   pull_request:
     branches:
       - main
-
-permissions:
-  contents: write
+  push:
+    branches-ignore:
+      - main
+      - gh-pages
 
 jobs:
-  build-docs:
+  build-and-validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -22,9 +20,19 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: 'pip'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-      - name: Build documentation (strict check)
+      - name: Strict MkDocs Build (Internal Links & Syntax Check)
         run: mkdocs build --strict
+
+      - name: Check External Links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --exclude-mail --exclude "https://github.com/jn-atelier/tech-writer-portfolio" './site/**/*.html'
+        env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
