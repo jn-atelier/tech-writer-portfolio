@@ -4,57 +4,46 @@ hide:
   - toc
 ---
 
-# Hi, I'm Justyna (JNAtelier) :wave:
+# Justyna — Technical Writer & Information Architect
 
-**Technical Writer & Python Software Developer** crafting clear, structured product documentation and local-first desktop applications.
-
-I combine **Docs-as-Code engineering** (Git, Markdown, Material for MkDocs, CI/CD) with hands-on **Python & PyQt6 development** to turn complex software into intuitive, well-documented tools.
+I design clear, user-centered product documentation and **Docs-as-Code** workflows—drawing on **5+ years of IT background**, **Information Architecture**, and **Product Ownership** to translate complex software into intuitive, well-structured user guides.
 
 [Explore ClearLedger Docs](clear-ledger/index.md){ .md-button .md-button--primary }
 [View Case Studies](portfolio.md){ .md-button }
 
----
-
 ## Featured Product: ClearLedger v3
 
-!!! abstract "End-to-End Product & Documentation Suite"
-    **ClearLedger** is a bilingual (**English / Japanese**) personal and small-business finance manager built in Python and PyQt6—accompanied by a complete multi-section documentation portal.
+**ClearLedger** is a bilingual (**English / Japanese**) personal and small-business finance manager conceived, specified, tested, and documented end-to-end—built for my own real-world cross-cultural budgeting needs using AI-assisted Python/PyQt6 implementation alongside a multi-section documentation portal.
 
-    - **Enterprise Local Security:** Full **AES-256 (`SQLCipher 4`)** database encryption at rest, **Windows DPAPI** key protection, **Argon2id** password hashing, and double-encrypted backups.
-    - **Single-ID Bilingual UX:** Normalized database schema with offline neural translation (**Argos Translate**) and manual Translation Memory overrides.
-    - **Complete Documentation:** [System Overview](clear-ledger/index.md) · [Getting Started](clear-ledger/getting-started.md) · [How-To Guides](clear-ledger/how-to/index.md) · [Technical Reference](clear-ledger/reference.md) · [Architecture](clear-ledger/architecture.md)
+* **User-Driven Product Ownership & Testing:** Defined functional requirements, UX flows, cross-table validation rules, role-based access policies (`admin` vs. `user`), isolated **Production / Demo** environments, and hands-on functional/regression testing.
+* **Single-ID Bilingual UX:** Designed a normalized localization model supporting instant **English / Japanese** switching, offline neural translation (**Argos Translate**), and manual Translation Memory overrides.
+* **Documentation Suite:** [System Overview](clear-ledger/index.md) · [Getting Started](clear-ledger/getting-started.md) · [How-To Guides](clear-ledger/how-to/index.md) · [Technical Reference](clear-ledger/reference.md) · [Architecture](clear-ledger/architecture.md)
 
----
+## Core Competencies
 
-## What I Build & Document
+### Technical Documentation & Information Architecture
 
-### :material-file-document-edit-outline: Technical Documentation & Information Architecture
+I structure product documentation around real user workflows—separating quickstarts, task-oriented how-to procedures, conceptual overviews, and strict technical references so users and stakeholders find answers immediately.
 
-I structure documentation around real user workflows—separating quickstarts, task-oriented how-to procedures, conceptual overviews, and strict technical references so users and developers find answers immediately.
+### Docs-as-Code & Automated Publishing
 
-### :material-source-branch: Docs-as-Code & Automated Publishing
+I treat documentation with the same rigor as software releases: version-controlled in Git, validated with `markdownlint` and `mkdocs build --strict`, synchronized via AST schema parsers, and integrated with Jira and GitHub Actions.
 
-I treat documentation with the same rigor as application code: version-controlled in Git, validated with `markdownlint` and `mkdocs build --strict`, and automatically deployed through GitHub Actions.
+### Product Ownership & Technical Literacy
 
-### :material-application-brackets-outline: Python Desktop Software Engineering
+With over five years of experience across IT delivery roles, I read code, inspect logs, specify data models and security requirements (SQLCipher AES-256, Windows DPAPI, Argon2id), and validate features from an end-user perspective—using AI-assisted development to turn product requirements into working software.
 
-I build modular desktop applications in **Python 3.12** and **PyQt6**, applying clean layered architecture, schema-driven validation, encrypted local storage, and automated `pytest` suites.
+## Technical Stack & Tooling
 
----
-
-## Technical Stack
-
-| Area | Tools & Technologies |
+| Area | Tools & Methodologies |
 | :--- | :--- |
 | **Documentation & Portals** | Markdown, MkDocs, Material for MkDocs, YAML, Information Architecture |
-| **Automation & Quality** | Git, GitHub, GitHub Actions (`--strict` CI), `markdownlint`, `ruff`, `pytest` |
-| **Application & Security** | Python 3.12, PyQt6, SQLite / SQLCipher (AES-256), Windows DPAPI, Argon2id |
-| **Localization & UI** | Single-ID i18n (EN / JA), Argos Translate, Custom QSS Styling |
+| **Docs-as-Code & CI/CD** | Git, GitHub, GitHub Actions (`--strict` CI, `release-please`), Jira Automation, `markdownlint` |
+| **Product & QA Practice** | Requirements Analysis, User Flow Design, Functional & Exploratory Testing, Bilingual UX (EN / JA) |
+| **Code & System Literacy** | Python 3.12, PyQt6, SQLite / SQLCipher (AES-256), Windows DPAPI, Argon2id, Argos Translate |
 
----
+## Contact & Profiles
 
-## Let's Connect
-
-- :fontawesome-brands-github: **GitHub:** [https://github.com](https://github.com)
-- :fontawesome-brands-linkedin: **LinkedIn:** [linkedin.com](https://linkedin.com)
-- :material-email-outline: **Email:** [j.d.hennig@hotmail.com](mailto:j.d.hennig@hotmail.com)
+* **GitHub:** [github.com/jn-atelier](https://github.com/jn-atelier)
+* **LinkedIn:** [linkedin.com/in/justyna-nakahara](https://www.linkedin.com/in/justyna-nakahara-a38747133/)
+* **Email:** [j.d.hennig@hotmail.com](mailto:j.d.hennig@hotmail.com)

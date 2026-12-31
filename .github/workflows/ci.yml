@@ -33,6 +33,7 @@ jobs:
       - name: Check External Links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --exclude-mail --exclude "https://github.com/jn-atelier/tech-writer-portfolio" './site/**/*.html'
+          args: --verbose --no-progress --root-dir ./site --exclude 'linkedin.com' './site/**/*.html'
+          fail: true
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
