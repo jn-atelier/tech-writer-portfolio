@@ -1,7 +1,6 @@
-# ClearLedger — Technical Reference (v3)
+# ClearLedger — Technical Reference
 
-This reference provides detailed field definitions, supported user actions, keyboard shortcuts, system behaviour rules, and validation error messages for **ClearLedger v3**.
-
+This reference provides detailed field definitions, supported user actions, keyboard shortcuts, system behaviour rules, and validation error messages for **ClearLedger**.
 
 ## 1. Field Definitions
 
@@ -60,8 +59,8 @@ The **Companies** admin view joins `company` with `company_tax_code` so merchant
 | Field | Column Name | Type | Description | Required |
 | :--- | :--- | :--- | :--- | :--- |
 | **User ID** | `user_id` | Integer (FK) | Target user identifier (`ON DELETE CASCADE`). | Yes |
-| **Setting Key** | `key` | Text | Preference key (`default_currency_id`, `language`, `db_primary_lang`, `startup_view`, `theme`, `auto_refresh`). | Yes |
-| **Setting Value** | `value` | Text | Stored string value for the setting. | Yes |
+| **Setting Key** | `key` | Text | Preference key (`default_currency_id`, `language`, `db_primary_lang`, `startup_view`, `theme`, `auto_refresh`, `user_env_access`). | Yes |
+| **Setting Value** | `value` | Text | Stored string value for the setting (for `user_env_access`: `both`, `prod_only`, or `demo_only`). | Yes |
 | **Updated At** | `updated_at` | Timestamp | Last modification timestamp. | Auto |
 
 #### Currencies (`currency`)
@@ -76,7 +75,6 @@ The **Companies** admin view joins `company` with `company_tax_code` so merchant
 | **Thousand Separator** | `thousand_separator` | Text | Grouping separator for thousands. | Yes |
 | **Decimal Places** | `decimal_places` | Integer | Number of fractional digits (`0–4`; `0` for `JPY`). | Yes |
 | **Updated At** | `updated_at` | Timestamp | Last modification timestamp. | Auto |
-
 
 ## 2. User Actions & Keyboard Shortcuts
 
@@ -111,7 +109,6 @@ The **Companies** admin view joins `company` with `company_tax_code` so merchant
 * **Financial Audit:** Review automated anomaly alerts (`Spending Spike`, `Budget Exceeded`, `Income Drop`) with read-only filtering.
 * **Payee Insights:** Analyze transaction counts, total cash flow, last interaction dates, and relationship direction (`expense`, `income`, `both`) per company.
 
-
 ## 3. System & Validation Rules
 
 ### Editing & Persistence Rules
@@ -124,7 +121,7 @@ The **Companies** admin view joins `company` with `company_tax_code` so merchant
   * Light amber (`#FFF4C2`) — duplicate record warning requiring user confirmation.
   * Soft green (`#D4F8D4`) — validated row ready for commit.
 * **Soft Refresh Protection:** Triggering a data refresh while unsaved changes exist preserves pending edits instead of overwriting them.
-* **Automatic Encrypted Backups:** Every database commit and application startup/shutdown creates an AES-encrypted backup snapshot in `database/backups/` (retaining the latest 30 snapshots).
+* **Automatic Encrypted Backups:** Every database commit and application startup/shutdown creates an AES-encrypted backup snapshot in `database/backups/` (or `database/backups_demo/` when running in **Demo** mode), retaining the latest 30 snapshots per environment.
 
 ### Field & Cross-Table Validation Rules
 
@@ -136,11 +133,11 @@ The **Companies** admin view joins `company` with `company_tax_code` so merchant
 ### Security & Access Control Rules
 
 * **Authentication:** Passwords require at least **8 characters** with no leading or trailing whitespace and are stored as **Argon2id** hashes.
-* **Role-Based Access Control (RBAC):**
+* **Role-Based Access Control (RBAC) & Environment Isolation:**
   * First registered account in an empty database is automatically promoted to **`admin`**.
   * Standard **`user`** accounts cannot view or modify `Users`, `User Settings`, or the `Log Viewer`.
+  * **`admin`** accounts have unrestricted access to both **Production** (`finance_tracker.db`) and **Demo** (`finance_tracker_demo.db`) environments. Standard **`user`** accounts follow the admin-configurable `user_env_access` setting (`both`, `prod_only`, or `demo_only`).
 * **Encryption at Rest:** Database files (`SQLCipher 4` AES-256) and backup archives (`Fernet` AES-128-CBC + HMAC-SHA256) rely on **Windows DPAPI**-protected keys stored in `%LOCALAPPDATA%\BudgetApp\`.
-
 
 ## 4. Validation & System Messages
 
@@ -161,5 +158,194 @@ When validation fails during inline editing, batch saving, or a **Validation Cen
 | **Duplicate tax code for this company and year.** | Two entries share the same `(company_id, tax_code, year)` tuple. | Use a unique tax code or fiscal year per company. |
 | **Company/Category is used in N rows…** | Changing `type` in Admin conflicts with existing `expense` or `income` rows. | Keep `type` set to `both` or reassign existing transactions first. |
 | **Invalid username or password.** | Login credentials do not match any stored Argon2id user record. | Verify username and password, or register a new account. |
+| **Your account role does not have permission to access this environment.** | A `user` role account attempted to sign in to an environment restricted by `user_env_access`. | Select a permitted environment or ask an `admin` to update `user_env_access`. |
 | **Password must be at least 8 characters long.** | Password length is under 8 characters during registration or password change. | Enter a password containing at least 8 characters. |
+| **New password must be different from the current password.** | The new password matches the existing password in **Change Password**. | Choose a distinct new password. |
 | **Current password is incorrect.** | Existing password verification failed in **Change Password**. | Re-enter your current active password accurately. |
+
+## 5. Auto-Generated Release & Schema Snapshot
+
+<!-- AUTO-GEN:START -->
+
+# Auto-Generated Schema & Validation Reference
+
+_Applies to **ClearLedger v3.0.0** · Generated from `core/schema.py` and `locales/*.json` (`en`, `ja`) on 2026-12-31 12:55._
+
+---
+
+## 1. Database & UI Table Schemas
+
+### `EXPENSE_SCHEMA`
+
+| Column (`name`) | Type | Primary | Required | Editable | Foreign Key | Translatable |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `expense_id` | `INTEGER` | Yes | — | — | — | — |
+| `date` | `DATE` | — | Yes | Yes | — | — |
+| `details` | `TEXT` | — | — | Yes | — | Yes |
+| `invoice` | `TEXT` | — | — | Yes | — | — |
+| `amount` | `TEXT` | — | Yes | Yes | — | — |
+| `category_id` | `INTEGER` | — | Yes | Yes | Yes | — |
+| `company_id` | `INTEGER` | — | Yes | Yes | Yes | — |
+| `tax_code_id` | `INTEGER` | — | — | — | Yes | — |
+| `comments` | `TEXT` | — | — | Yes | — | Yes |
+
+### `INCOME_SCHEMA`
+
+| Column (`name`) | Type | Primary | Required | Editable | Foreign Key | Translatable |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `income_id` | `INTEGER` | Yes | — | — | — | — |
+| `date` | `DATE` | — | Yes | Yes | — | — |
+| `details` | `TEXT` | — | — | Yes | — | Yes |
+| `invoice` | `TEXT` | — | — | Yes | — | — |
+| `amount` | `TEXT` | — | Yes | Yes | — | — |
+| `category_id` | `INTEGER` | — | Yes | Yes | Yes | — |
+| `company_id` | `INTEGER` | — | Yes | Yes | Yes | — |
+| `tax_code_id` | `INTEGER` | — | — | — | Yes | — |
+| `comments` | `TEXT` | — | — | Yes | — | Yes |
+
+### `ANALYSIS_SCHEMA`
+
+| Column (`name`) | Type | Primary | Required | Editable | Foreign Key | Translatable |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `analysis_id` | `INTEGER` | Yes | — | — | — | — |
+| `period` | `TEXT` | — | Yes | Yes | — | — |
+| `total_expenses` | `REAL` | — | — | — | — | — |
+| `total_income` | `REAL` | — | — | — | — | — |
+| `net_balance` | `REAL` | — | — | — | — | — |
+| `notes` | `TEXT` | — | — | Yes | — | — |
+
+### `category_schema`
+
+| Column (`name`) | Type | Primary | Required | Editable | Foreign Key | Translatable |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `category_id` | `INTEGER` | Yes | — | — | — | — |
+| `name` | `TEXT` | — | Yes | Yes | — | Yes |
+| `type` | `TEXT` | — | Yes | Yes | Yes | — |
+
+### `company_tax_schema`
+
+| Column (`name`) | Type | Primary | Required | Editable | Foreign Key | Translatable |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `company_id` | `INTEGER` | — | — | — | — | — |
+| `name` | `TEXT` | — | Yes | Yes | — | Yes |
+| `type` | `TEXT` | — | Yes | Yes | Yes | — |
+| `comments_company` | `TEXT` | — | — | Yes | — | Yes |
+| `tax_code_id` | `INTEGER` | Yes | — | — | — | — |
+| `tax_code` | `TEXT` | — | — | Yes | — | — |
+| `year` | `INTEGER` | — | — | Yes | — | — |
+| `comments_tax` | `TEXT` | — | — | Yes | — | Yes |
+
+### `user_schema`
+
+| Column (`name`) | Type | Primary | Required | Editable | Foreign Key | Translatable |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `user_id` | `INTEGER` | Yes | — | — | — | — |
+| `username` | `TEXT` | — | Yes | Yes | — | — |
+| `role` | `TEXT` | — | Yes | Yes | — | — |
+| `created_at` | `TEXT` | — | — | — | — | — |
+
+### `user_setting_schema`
+
+| Column (`name`) | Type | Primary | Required | Editable | Foreign Key | Translatable |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `user_id` | `INTEGER` | — | Yes | Yes | Yes | — |
+| `key` | `TEXT` | — | Yes | Yes | — | — |
+| `value` | `TEXT` | — | Yes | Yes | — | — |
+| `updated_at` | `TEXT` | — | — | — | — | — |
+
+### `currency_schema`
+
+| Column (`name`) | Type | Primary | Required | Editable | Foreign Key | Translatable |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `currency_id` | `INTEGER` | Yes | — | — | — | — |
+| `currency_code` | `TEXT` | — | Yes | Yes | — | — |
+| `currency_name` | `TEXT` | — | Yes | Yes | — | — |
+| `symbol` | `TEXT` | — | Yes | Yes | — | — |
+| `decimal_separator` | `TEXT` | — | Yes | Yes | — | — |
+| `thousand_separator` | `TEXT` | — | Yes | Yes | — | — |
+| `decimal_places` | `INTEGER` | — | Yes | Yes | — | — |
+| `updated_at` | `TEXT` | — | — | — | — | — |
+
+### `ANOMALIES_SCHEMA`
+
+| Column (`name`) | Type | Primary | Required | Editable | Foreign Key | Translatable |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `date` | `DATE` | — | — | — | — | — |
+| `type` | `TEXT` | — | — | — | Yes | — |
+| `category_id` | `INTEGER` | — | — | — | Yes | — |
+| `company_id` | `INTEGER` | — | — | — | Yes | — |
+| `insight` | `TEXT` | — | — | — | — | — |
+| `amount` | `AMOUNT` | — | — | — | — | — |
+| `avg_amount` | `AMOUNT` | — | — | — | — | — |
+
+### `VENDOR_AUDIT_SCHEMA`
+
+| Column (`name`) | Type | Primary | Required | Editable | Foreign Key | Translatable |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `company_id` | `INTEGER` | — | — | — | Yes | — |
+| `type` | `TEXT` | — | — | — | Yes | — |
+| `total_transactions` | `INTEGER` | — | — | — | — | — |
+| `amount` | `AMOUNT` | — | — | — | — | — |
+| `last_active` | `DATE` | — | — | — | — | — |
+| `days_ago` | `TEXT` | — | — | — | — | — |
+| `status_summary` | `TEXT` | — | — | — | — | — |
+
+---
+
+## 2. User Error, Warning & Validation Messages (`locales/*.json`)
+
+| Translation Key | Message (`en`) | Message (`ja`) |
+| :--- | :--- | :--- |
+| `auth.err_current_password_invalid` | Current password is incorrect. | 現在のパスワードが正しくありません。 |
+| `auth.err_generic` | Authentication error occurred. Please try again. | — |
+| `auth.err_invalid_credentials` | Invalid username or password. | ユーザー名またはパスワードが正しくありません。 |
+| `auth.err_password_too_short` | Password must be at least 8 characters long. | — |
+| `auth.err_same_password` | New password must be different from the current password. | — |
+| `auth.err_username_too_short` | Username must be at least 2 characters long. | — |
+| `dialogs.duplicate_title` | Duplicate Detected | 重複の検出 |
+| `dialogs.error_title` | Error | エラー |
+| `dialogs.export_error_title` | Export Error | エクスポートエラー |
+| `dialogs.invalid_file_type_title` | Invalid File Type | 無効なファイル形式 |
+| `dialogs.save_error_title` | Save Error | 保存エラー |
+| `dialogs.warning_title` | Warning | 警告 |
+| `messages.amount_invalid` | Amount must be a valid number. | 金額は有効な数値である必要があります。 |
+| `messages.amount_required` | Amount is required. | 金額は必須です。 |
+| `messages.category_type_error` | Category {id} is used in {count} {table} rows but was changed to {new_type}. | カテゴリ {id} は {table} の {count} 件の行で使用されていますが、{new_type} に変更されました。 |
+| `messages.category_type_warning` | Category {id} is used in both EXPENSES and INCOME. Changing type to {new_type} may hide or invalidate rows. | カテゴリ {id} は EXPENSES と INCOME の両方で使用されています。{new_type} に変更すると行が非表示または無効になる可能性があります。 |
+| `messages.company_type_error` | Company {id} is used in {count} {table} rows but was changed to {new_type}. | 会社 {id} は {table} の {count} 件の行で使用されていますが、{new_type} に変更されました。 |
+| `messages.company_type_warning` | Company {id} is used in both EXPENSES and INCOME. Changing type to {new_type} may hide or invalidate rows. | 会社 {id} は EXPENSES と INCOME の両方で使用されています。{new_type} に変更すると行が非表示または無効になる可能性があります。 |
+| `messages.crud_delete_error` | Failed to delete record. | レコードの削除に失敗しました。 |
+| `messages.crud_insert_error` | Failed to add record. | レコードの追加に失敗しました。 |
+| `messages.crud_update_error` | Failed to update record. | レコードの更新に失敗しました。 |
+| `messages.date_invalid_format` | Invalid date format (YYYY-MM-DD required). | 日付の形式が無効です（YYYY-MM-DD形式で入力してください）。 |
+| `messages.date_required` | Date is required. | 日付は必須です。 |
+| `messages.duplicate_confirmation` | Duplicate records detected.  Conflicting rows: {details}  Proceed with save? | 重複レコードが検出されました。  競合する行： {details}  このまま保存しますか？ |
+| `messages.duplicate_warning` | This entry appears to be a duplicate of an existing record. | この項目は既存のレコードと重複している可能性があります。 |
+| `messages.edit_translation_global_warning` | ⚠ This is a shared dictionary item (Category / Company). Updating this translation changes how it displays across all transactions. | ⚠ これは共有辞書項目（カテゴリ / 会社）です。この翻訳を更新すると、すべての取引の表示に反映されます。 |
+| `messages.error_load_view` | Failed to load view. | ビューの読み込みに失敗しました。 |
+| `messages.error_save` | Could not save changes. | 変更を保存できませんでした。 |
+| `messages.error_unknown` | An unexpected error occurred. | 予期しないエラーが発生しました。 |
+| `messages.export_csv_error` | Error exporting to CSV: {error} | CSVへのエクスポート中にエラーが発生しました： {error} |
+| `messages.export_pdf_error` | Error exporting to PDF: {error} | PDFへのエクスポート中にエラーが発生しました： {error} |
+| `messages.export_unexpected_error` | Error during export: {error} | エクスポート中にエラーが発生しました： {error} |
+| `messages.invalid_file_type` | Please choose CSV or PDF. | CSVまたはPDFファイルを選択してください。 |
+| `messages.pref_load_error` | Could not load user preferences. | ユーザー設定を読み込めませんでした。 |
+| `messages.save_error` | Failed to save file: {error} | ファイルの保存に失敗しました： {error} |
+| `messages.save_partial` | {ok} saved, {fail} failed due to validation. | — |
+| `messages.table_errors` | There are {count} errors in the table. | テーブル内に {count} 件のエラーがあります。 |
+| `messages.table_warnings` | There are {count} warnings in the table. | テーブル内に {count} 件の警告があります。 |
+| `messages.tax_duplicate` | Duplicate tax code for this company and year. | この会社と年度の税区分コードが重複しています。 |
+| `messages.tax_required` | Tax code is required. | 税区分コードは必須です。 |
+| `messages.tax_year_invalid` | Year must be a valid integer. | 年度は有効な整数である必要があります。 |
+| `messages.tax_year_range` | Year must be between 1900 and 2100. | — |
+| `messages.validation_errors` | Cannot save due to the following errors:  {details} | 以下のエラーがあるため保存できません：  {details} |
+| `messages.validation_internal_error` | Internal error during validation. | 検証中に内部エラーが発生しました。 |
+| `messages.validation_invalid_date` | Please enter a valid date. | 有効な日付を入力してください。 |
+| `messages.validation_invalid_number` | Please enter a valid number. | 有効な数値を入力してください。 |
+| `messages.validation_required` | This field is required. | この項目は必須です。 |
+| `messages.validation_warnings` | The following issues require confirmation:  {details}  Do you want to continue? | 以下の項目について確認が必要です：  {details}  続行しますか？ |
+| `notifications.all_save_failed` | ❌ All changes failed to save. | ❌ すべての変更の保存に失敗しました。 |
+| `notifications.reload_failed` | ❌ Failed to reload data | ❌ データの再読み込みに失敗しました |
+| `notifications.validation_complete_summary` | Validation complete — {errors} errors, {warnings} warnings. | 検証完了 — エラー {errors} 件、警告 {warnings} 件 |
+
+<!-- AUTO-GEN:END -->
