@@ -44,6 +44,6 @@ With over five years of experience across IT delivery roles, I read code, inspec
 
 ## Contact & Profiles
 
-* **GitHub:** [https://github.com](https://github.com/jn-atelier)
-* **LinkedIn:** [https://linkedin.com](https://www.linkedin.com/in/justyna-nakahara-a38747133/) *(podmień na swój dokładny link do profilu)*
+* **GitHub:** [github.com/jn-atelier](https://github.com/jn-atelier)
+* **LinkedIn:** [linkedin.com/in/justyna-nakahara](https://www.linkedin.com/in/justyna-nakahara-a38747133/)
 * **Email:** [j.d.hennig@hotmail.com](mailto:j.d.hennig@hotmail.com)
