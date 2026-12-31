@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+        <meta name="description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
       
       
         <meta name="author" content="Justyna (JNAtelier)">
@@ -61,7 +61,7 @@
   
 <meta property="og:type" content="website">
 <meta property="og:title" content="Architecture - JNAtelier">
-<meta property="og:description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+<meta property="og:description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
 <meta property="og:image" content="https://github.io/assets/images/social/clear-ledger/architecture.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -69,7 +69,7 @@
 <meta property="og:url" content="https://github.io/clear-ledger/architecture/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:title" content="Architecture - JNAtelier">
-<meta property="twitter:description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+<meta property="twitter:description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
 <meta property="twitter:image" content="https://github.io/assets/images/social/clear-ledger/architecture.png">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -535,6 +535,8 @@
       
         
       
+        
+      
     
     
     
@@ -606,7 +608,7 @@
   <span class="md-ellipsis">
     
   
-    Add a New Entry
+    Add or Duplicate Entries
   
 
     
@@ -634,7 +636,7 @@
   <span class="md-ellipsis">
     
   
-    Edit or Delete an Entry
+    Edit or Delete Entries
   
 
     
@@ -662,7 +664,7 @@
   <span class="md-ellipsis">
     
   
-    Manage Categories
+    Manage Admin &amp; Diagnostics
   
 
     
@@ -690,7 +692,7 @@
   <span class="md-ellipsis">
     
   
-    Filter, Sort &amp; Search
+    Filter, Sort &amp; Customize Views
   
 
     
@@ -747,6 +749,34 @@
     
   
     View Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/preferences-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configure Preferences &amp; Security
   
 
     
@@ -896,10 +926,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-security-cryptography-architecture" class="md-nav__link">
+  <a href="#3-environment-isolation-security-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Security &amp; Cryptography Architecture
+        3. Environment Isolation &amp; Security Architecture
       
     </span>
   </a>
@@ -982,10 +1012,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-security-cryptography-architecture" class="md-nav__link">
+  <a href="#3-environment-isolation-security-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Security &amp; Cryptography Architecture
+        3. Environment Isolation &amp; Security Architecture
       
     </span>
   </a>
@@ -1066,7 +1096,7 @@
 
 
 <h1 id="clearledger-system-architecture-v3">ClearLedger — System Architecture (v3)</h1>
-<p>This page describes the technical architecture of <strong>ClearLedger v3</strong>, covering its layered Python/PyQt6 structure, Single-ID bilingual localization model, and enterprise-grade local security.</p>
+<p>This page describes the technical architecture of <strong>ClearLedger</strong>, covering its layered Python/PyQt6 structure, Single-ID bilingual localization model, isolated <strong>Production / Demo</strong> environments, and enterprise-grade local security.</p>
 <h2 id="product-evolution-excel-v1-v2-v3">Product Evolution (Excel → v1 → v2 → v3)</h2>
 <p>ClearLedger evolved across four distinct iterations as functional, localization, and security requirements grew:</p>
 <table>
@@ -1096,7 +1126,7 @@
 <tr>
 <td style="text-align: left;"><strong>v3 (Enterprise Local-First)</strong></td>
 <td style="text-align: left;"><strong>Python 3.12 + PyQt6 + SQLCipher (AES-256) + Argon2id</strong></td>
-<td style="text-align: left;">Replaced dual-language columns with <strong>Single-ID Translation Memory</strong>, added multi-user <strong>RBAC authentication</strong>, <strong>Windows DPAPI</strong> key protection, and <strong>AES-256</strong> database encryption at rest.</td>
+<td style="text-align: left;">Replaced dual-language columns with <strong>Single-ID Translation Memory</strong>, added multi-user <strong>RBAC authentication</strong>, <strong>Windows DPAPI</strong> key protection, <strong>AES-256</strong> database encryption at rest, and isolated <strong>Production / Demo</strong> database environments.</td>
 </tr>
 </tbody>
 </table>
@@ -1116,21 +1146,24 @@
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   ├── cache/              # In-memory lookup caches (categories, companies, currencies, tax, users)
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│   └── crud/               # Parameterized SQLite/SQLCipher repositories
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>├── database/
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   ├── database_manager.py # Connection lifecycle, WAL mode, encrypted backups &amp; restore
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│   ├── db_config.py        # SQLCipher driver setup &amp; automatic plaintext-to-AES migration
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   ├── database_manager.py # Connection lifecycle, WAL mode, runtime env switching, encrypted backups &amp; restore
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│   ├── db_config.py        # Multi-environment (prod/demo) SQLCipher driver setup &amp; plaintext migration
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│   └── setup.py            # V3 relational schema creation &amp; initial currency seeding
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>├── ui/
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│   ├── table/              # GenericTableModel, TableModelPresenter, sort/validation helpers, TableView
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│   ├── table_mixins/       # Modular mixins (clipboard, delegates, export, filters, pagination, reload, reset, save)
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>│   ├── delegates/          # Custom cell editors (calendar date picker, live currency input, searchable FK dropdowns)
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│   ├── dialogs/            # Login/Setup, Change Password, Translation Editor, Validation Center dialogs
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>│   └── widgets/            # Custom flat calendar, date range picker, animated notifications
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>└── views/
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    ├── shell/              # AppShell main window, top navigation bar, session header &amp; cache sync
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    ├── admin/              # Metadata management &amp; diagnostic tools (Validation Center, Log Viewer)
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    ├── analysis/           # KPI dashboard, Matplotlib charts, audit tables &amp; controller
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>    ├── log_viewer/         # Threaded log viewer with level, category &amp; date-range filtering
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    └── preferences/        # Per-user settings &amp; self-service password management
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>├── scripts/
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│   ├── generate_docs.py    # AST schema, multi-locale &amp; release-please SemVer documentation sync
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│   └── seed_demo_db.py     # Bilingual (EN/JA) encrypted demo database generator
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>├── ui/
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│   ├── table/              # GenericTableModel, TableModelPresenter, sort/validation helpers, TableView
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>│   ├── table_mixins/       # Modular mixins (clipboard, delegates, export, filters, pagination, reload, reset, save)
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>│   ├── delegates/          # Custom cell editors (calendar date picker, live currency input, searchable FK dropdowns)
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>│   ├── dialogs/            # Login/Setup (with env switcher), Change Password, Translation Editor, Validation Center dialogs
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>│   └── widgets/            # Custom flat calendar, date range picker, animated notifications
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>└── views/
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>    ├── shell/              # AppShell main window, top navigation bar, DEMO badge &amp; cache sync
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    ├── admin/              # Metadata management &amp; diagnostic tools (Validation Center, Log Viewer)
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    ├── analysis/           # KPI dashboard, Matplotlib charts, audit tables &amp; controller
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>    ├── log_viewer/         # Threaded log viewer with level, category &amp; date-range filtering
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>    └── preferences/        # Per-user settings &amp; self-service password management
 </code></pre></div>
 <h2 id="2-single-id-bilingual-localization-model">2. Single-ID Bilingual Localization Model</h2>
 <p>In <strong>v3</strong>, ClearLedger replaced legacy dual-language columns (<code>Description (EN)</code> / <code>説明 (日本語)</code>) with a normalized <strong>Single-ID localization architecture</strong>:</p>
@@ -1142,16 +1175,19 @@
 <li>Right-clicking any translatable cell or foreign-key reference opens the <strong>Edit Translations (EN / JA)</strong> dialog to save manual translations (<code>is_manual = 1</code>), which are preserved across automatic invalidations.</li>
 <li>Editing a cell while viewing the app in a secondary UI language queues the edit in <code>_pending_translations</code> and saves it as a manual translation without overwriting the canonical source column.</li>
 </ul>
-<h2 id="3-security-cryptography-architecture">3. Security &amp; Cryptography Architecture</h2>
-<p>ClearLedger implements defense-in-depth protection for multi-user local installations:</p>
+<h2 id="3-environment-isolation-security-architecture">3. Environment Isolation &amp; Security Architecture</h2>
+<p>ClearLedger implements defense-in-depth protection and strict runtime isolation between production and demonstration datasets:</p>
 <ul>
-<li><strong>Full Database Encryption at Rest (<code>SQLCipher 4</code>):</strong> The entire SQLite database file is encrypted using <strong>AES-256</strong> (<code>PRAGMA key</code>). On startup, <code>ensure_database_encrypted()</code> detects any unencrypted SQLite header (<code>SQLite format 3\x00</code>), creates a safety backup, and migrates the database in-place via <code>sqlcipher_export</code>.</li>
+<li><strong>Isolated Production &amp; Demo Environments:</strong></li>
+<li><strong><code>Production</code> (<code>prod</code>):</strong> Connects to <code>database/finance_tracker.db</code> with encrypted snapshots stored in <code>database/backups/</code>.</li>
+<li><strong><code>Demo</code> (<code>demo</code>):</strong> Connects to <code>database/finance_tracker_demo.db</code> with isolated snapshots stored in <code>database/backups_demo/</code>. Switching environments in <code>LoginDialog</code> closes the active SQLCipher WAL connection, rebinds <code>TranslationService</code>, and forces a full dictionary and foreign-key cache refresh (<code>refresh_*_cache</code> + <code>load_fk_maps(..., force=True)</code>) to prevent cross-environment ID mismatches.</li>
+<li><strong>Full Database Encryption at Rest (<code>SQLCipher 4</code>):</strong> Both database files are encrypted using <strong>AES-256</strong> (<code>PRAGMA key</code>). On startup, <code>ensure_database_encrypted()</code> detects any unencrypted SQLite header (<code>SQLite format 3\x00</code>), creates a safety backup, and migrates the database in-place via <code>sqlcipher_export</code>.</li>
 <li><strong>OS-Bound Key Management (<code>Windows DPAPI</code>):</strong> The 256-bit database encryption key (<code>.db.key</code>) and backup encryption key (<code>.backup.key</code>) are stored outside the application repository in <code>%LOCALAPPDATA%\BudgetApp\</code> and encrypted using <strong>Windows DPAPI</strong> (<code>CryptProtectData</code>), binding key decryption to the active Windows user profile.</li>
-<li><strong>Double-Encrypted Automated Backups:</strong> Every database commit and application startup/shutdown triggers <code>DatabaseManager.auto_backup()</code>, creating an encrypted SQLCipher snapshot wrapped in <strong>Fernet</strong> (<code>AES-128-CBC + HMAC-SHA256</code>) with automatic retention pruning (latest 30 backups).</li>
-<li><strong>Authentication &amp; RBAC:</strong></li>
+<li><strong>Double-Encrypted Automated Backups:</strong> Every database commit and application startup/shutdown triggers <code>DatabaseManager.auto_backup()</code>, creating an encrypted SQLCipher snapshot wrapped in <strong>Fernet</strong> (<code>AES-128-CBC + HMAC-SHA256</code>) with automatic retention pruning (latest 30 backups per environment).</li>
+<li><strong>Authentication &amp; Environment RBAC:</strong></li>
 <li>Passwords are hashed using <strong>Argon2id</strong> (<code>time_cost=3</code>, <code>memory_cost=65536</code>, <code>parallelism=4</code>) with automatic parameter rehash upgrades (<code>needs_rehash</code>).</li>
 <li>First-run launches open the <strong>Admin Setup Wizard</strong> rather than relying on hardcoded default credentials.</li>
-<li>Role-based access control separates <strong><code>admin</code></strong> users (full access to user accounts, global settings, and system logs) from <strong><code>user</code></strong> accounts (operational tables, analytics, and personal preferences).</li>
+<li>Role-based access control separates <strong><code>admin</code></strong> users (unrestricted access to both <code>Production</code> and <code>Demo</code> environments, user accounts, global settings, and system logs) from <strong><code>user</code></strong> accounts (governed by the admin-configurable <code>user_env_access</code> setting: <code>both</code>, <code>prod_only</code>, or <code>demo_only</code>).</li>
 </ul>
 
 
@@ -1212,7 +1248,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2026 Justyna (JNAtelier) — Built with Material for MkDocs
+      Copyright © 2026 JNAtelier — Built with Material for MkDocs
     </div>
   
   
@@ -1244,7 +1280,7 @@
       
       
     
-    <a href="https://linkedin.com" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/justyna-nakahara-a38747133/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"></path></svg>
     </a>
   

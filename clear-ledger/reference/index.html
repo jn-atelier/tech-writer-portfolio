@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+        <meta name="description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
       
       
         <meta name="author" content="Justyna (JNAtelier)">
@@ -12,7 +12,7 @@
         <link rel="canonical" href="https://github.io/clear-ledger/reference/">
       
       
-        <link rel="prev" href="../how-to/reports/">
+        <link rel="prev" href="../how-to/preferences-security/">
       
       
         <link rel="next" href="../architecture/">
@@ -63,7 +63,7 @@
   
 <meta property="og:type" content="website">
 <meta property="og:title" content="Technical Reference - JNAtelier">
-<meta property="og:description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+<meta property="og:description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
 <meta property="og:image" content="https://github.io/assets/images/social/clear-ledger/reference.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -71,7 +71,7 @@
 <meta property="og:url" content="https://github.io/clear-ledger/reference/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:title" content="Technical Reference - JNAtelier">
-<meta property="twitter:description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+<meta property="twitter:description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
 <meta property="twitter:image" content="https://github.io/assets/images/social/clear-ledger/reference.png">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -102,7 +102,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#clearledger-technical-reference-v3" class="md-skip">
+        <a href="#clearledger-technical-reference" class="md-skip">
           Skip to content
         </a>
       
@@ -537,6 +537,8 @@
       
         
       
+        
+      
     
     
     
@@ -608,7 +610,7 @@
   <span class="md-ellipsis">
     
   
-    Add a New Entry
+    Add or Duplicate Entries
   
 
     
@@ -636,7 +638,7 @@
   <span class="md-ellipsis">
     
   
-    Edit or Delete an Entry
+    Edit or Delete Entries
   
 
     
@@ -664,7 +666,7 @@
   <span class="md-ellipsis">
     
   
-    Manage Categories
+    Manage Admin &amp; Diagnostics
   
 
     
@@ -692,7 +694,7 @@
   <span class="md-ellipsis">
     
   
-    Filter, Sort &amp; Search
+    Filter, Sort &amp; Customize Views
   
 
     
@@ -749,6 +751,34 @@
     
   
     View Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/preferences-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configure Preferences &amp; Security
   
 
     
@@ -1058,6 +1088,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-auto-generated-release-schema-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Auto-Generated Release &amp; Schema Snapshot
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1350,6 +1391,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-auto-generated-release-schema-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Auto-Generated Release &amp; Schema Snapshot
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1423,8 +1475,8 @@
   
 
 
-<h1 id="clearledger-technical-reference-v3">ClearLedger — Technical Reference (v3)</h1>
-<p>This reference provides detailed field definitions, supported user actions, keyboard shortcuts, system behaviour rules, and validation error messages for <strong>ClearLedger v3</strong>.</p>
+<h1 id="clearledger-technical-reference">ClearLedger — Technical Reference</h1>
+<p>This reference provides detailed field definitions, supported user actions, keyboard shortcuts, system behaviour rules, and validation error messages for <strong>ClearLedger</strong>.</p>
 <h2 id="1-field-definitions">1. Field Definitions</h2>
 <h3 id="expenses-income">Expenses &amp; Income</h3>
 <p>Both <strong>Expenses</strong> and <strong>Income</strong> tables use the Single-ID bilingual schema (<code>EXPENSE_SCHEMA</code> / <code>INCOME_SCHEMA</code>). Text fields marked as <em>Translatable</em> store canonical text in the main column and store secondary-language translations in the <code>translation</code> table.</p>
@@ -1676,14 +1728,14 @@
 <td style="text-align: left;"><strong>Setting Key</strong></td>
 <td style="text-align: left;"><code>key</code></td>
 <td style="text-align: left;">Text</td>
-<td style="text-align: left;">Preference key (<code>default_currency_id</code>, <code>language</code>, <code>db_primary_lang</code>, <code>startup_view</code>, <code>theme</code>, <code>auto_refresh</code>).</td>
+<td style="text-align: left;">Preference key (<code>default_currency_id</code>, <code>language</code>, <code>db_primary_lang</code>, <code>startup_view</code>, <code>theme</code>, <code>auto_refresh</code>, <code>user_env_access</code>).</td>
 <td style="text-align: left;">Yes</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Setting Value</strong></td>
 <td style="text-align: left;"><code>value</code></td>
 <td style="text-align: left;">Text</td>
-<td style="text-align: left;">Stored string value for the setting.</td>
+<td style="text-align: left;">Stored string value for the setting (for <code>user_env_access</code>: <code>both</code>, <code>prod_only</code>, or <code>demo_only</code>).</td>
 <td style="text-align: left;">Yes</td>
 </tr>
 <tr>
@@ -1843,7 +1895,7 @@
 <li>Light amber (<code>#FFF4C2</code>) — duplicate record warning requiring user confirmation.</li>
 <li>Soft green (<code>#D4F8D4</code>) — validated row ready for commit.</li>
 <li><strong>Soft Refresh Protection:</strong> Triggering a data refresh while unsaved changes exist preserves pending edits instead of overwriting them.</li>
-<li><strong>Automatic Encrypted Backups:</strong> Every database commit and application startup/shutdown creates an AES-encrypted backup snapshot in <code>database/backups/</code> (retaining the latest 30 snapshots).</li>
+<li><strong>Automatic Encrypted Backups:</strong> Every database commit and application startup/shutdown creates an AES-encrypted backup snapshot in <code>database/backups/</code> (or <code>database/backups_demo/</code> when running in <strong>Demo</strong> mode), retaining the latest 30 snapshots per environment.</li>
 </ul>
 <h3 id="field-cross-table-validation-rules">Field &amp; Cross-Table Validation Rules</h3>
 <ul>
@@ -1855,9 +1907,10 @@
 <h3 id="security-access-control-rules">Security &amp; Access Control Rules</h3>
 <ul>
 <li><strong>Authentication:</strong> Passwords require at least <strong>8 characters</strong> with no leading or trailing whitespace and are stored as <strong>Argon2id</strong> hashes.</li>
-<li><strong>Role-Based Access Control (RBAC):</strong></li>
+<li><strong>Role-Based Access Control (RBAC) &amp; Environment Isolation:</strong></li>
 <li>First registered account in an empty database is automatically promoted to <strong><code>admin</code></strong>.</li>
 <li>Standard <strong><code>user</code></strong> accounts cannot view or modify <code>Users</code>, <code>User Settings</code>, or the <code>Log Viewer</code>.</li>
+<li><strong><code>admin</code></strong> accounts have unrestricted access to both <strong>Production</strong> (<code>finance_tracker.db</code>) and <strong>Demo</strong> (<code>finance_tracker_demo.db</code>) environments. Standard <strong><code>user</code></strong> accounts follow the admin-configurable <code>user_env_access</code> setting (<code>both</code>, <code>prod_only</code>, or <code>demo_only</code>).</li>
 <li><strong>Encryption at Rest:</strong> Database files (<code>SQLCipher 4</code> AES-256) and backup archives (<code>Fernet</code> AES-128-CBC + HMAC-SHA256) rely on <strong>Windows DPAPI</strong>-protected keys stored in <code>%LOCALAPPDATA%\BudgetApp\</code>.</li>
 </ul>
 <h2 id="4-validation-system-messages">4. Validation &amp; System Messages</h2>
@@ -1937,9 +1990,19 @@
 <td style="text-align: left;">Verify username and password, or register a new account.</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>Your account role does not have permission to access this environment.</strong></td>
+<td style="text-align: left;">A <code>user</code> role account attempted to sign in to an environment restricted by <code>user_env_access</code>.</td>
+<td style="text-align: left;">Select a permitted environment or ask an <code>admin</code> to update <code>user_env_access</code>.</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>Password must be at least 8 characters long.</strong></td>
 <td style="text-align: left;">Password length is under 8 characters during registration or password change.</td>
 <td style="text-align: left;">Enter a password containing at least 8 characters.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>New password must be different from the current password.</strong></td>
+<td style="text-align: left;">The new password matches the existing password in <strong>Change Password</strong>.</td>
+<td style="text-align: left;">Choose a distinct new password.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Current password is incorrect.</strong></td>
@@ -1948,6 +2011,1027 @@
 </tr>
 </tbody>
 </table>
+<h2 id="5-auto-generated-release-schema-snapshot">5. Auto-Generated Release &amp; Schema Snapshot</h2>
+<!-- AUTO-GEN:START -->
+
+<h1 id="auto-generated-schema-validation-reference">Auto-Generated Schema &amp; Validation Reference</h1>
+<p><em>Applies to <strong>ClearLedger v3.0.0</strong> · Generated from <code>core/schema.py</code> and <code>locales/*.json</code> (<code>en</code>, <code>ja</code>) on 2026-12-31 12:55.</em></p>
+<hr>
+<h2 id="1-database-ui-table-schemas">1. Database &amp; UI Table Schemas</h2>
+<h3 id="expense_schema"><code>EXPENSE_SCHEMA</code></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column (<code>name</code>)</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Primary</th>
+<th style="text-align: left;">Required</th>
+<th style="text-align: left;">Editable</th>
+<th style="text-align: left;">Foreign Key</th>
+<th style="text-align: left;">Translatable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>expense_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>date</code></td>
+<td style="text-align: left;"><code>DATE</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>details</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>invoice</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>amount</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>category_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>company_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tax_code_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>comments</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="income_schema"><code>INCOME_SCHEMA</code></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column (<code>name</code>)</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Primary</th>
+<th style="text-align: left;">Required</th>
+<th style="text-align: left;">Editable</th>
+<th style="text-align: left;">Foreign Key</th>
+<th style="text-align: left;">Translatable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>income_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>date</code></td>
+<td style="text-align: left;"><code>DATE</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>details</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>invoice</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>amount</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>category_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>company_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tax_code_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>comments</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analysis_schema"><code>ANALYSIS_SCHEMA</code></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column (<code>name</code>)</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Primary</th>
+<th style="text-align: left;">Required</th>
+<th style="text-align: left;">Editable</th>
+<th style="text-align: left;">Foreign Key</th>
+<th style="text-align: left;">Translatable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>analysis_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>period</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>total_expenses</code></td>
+<td style="text-align: left;"><code>REAL</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>total_income</code></td>
+<td style="text-align: left;"><code>REAL</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>net_balance</code></td>
+<td style="text-align: left;"><code>REAL</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>notes</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="category_schema"><code>category_schema</code></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column (<code>name</code>)</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Primary</th>
+<th style="text-align: left;">Required</th>
+<th style="text-align: left;">Editable</th>
+<th style="text-align: left;">Foreign Key</th>
+<th style="text-align: left;">Translatable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>category_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>name</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>type</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="company_tax_schema"><code>company_tax_schema</code></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column (<code>name</code>)</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Primary</th>
+<th style="text-align: left;">Required</th>
+<th style="text-align: left;">Editable</th>
+<th style="text-align: left;">Foreign Key</th>
+<th style="text-align: left;">Translatable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>company_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>name</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>type</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>comments_company</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tax_code_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tax_code</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>year</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>comments_tax</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="user_schema"><code>user_schema</code></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column (<code>name</code>)</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Primary</th>
+<th style="text-align: left;">Required</th>
+<th style="text-align: left;">Editable</th>
+<th style="text-align: left;">Foreign Key</th>
+<th style="text-align: left;">Translatable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>user_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>username</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>role</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>created_at</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="user_setting_schema"><code>user_setting_schema</code></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column (<code>name</code>)</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Primary</th>
+<th style="text-align: left;">Required</th>
+<th style="text-align: left;">Editable</th>
+<th style="text-align: left;">Foreign Key</th>
+<th style="text-align: left;">Translatable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>user_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>key</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>value</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>updated_at</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="currency_schema"><code>currency_schema</code></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column (<code>name</code>)</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Primary</th>
+<th style="text-align: left;">Required</th>
+<th style="text-align: left;">Editable</th>
+<th style="text-align: left;">Foreign Key</th>
+<th style="text-align: left;">Translatable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>currency_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>currency_code</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>currency_name</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>symbol</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>decimal_separator</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>thousand_separator</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>decimal_places</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>updated_at</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="anomalies_schema"><code>ANOMALIES_SCHEMA</code></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column (<code>name</code>)</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Primary</th>
+<th style="text-align: left;">Required</th>
+<th style="text-align: left;">Editable</th>
+<th style="text-align: left;">Foreign Key</th>
+<th style="text-align: left;">Translatable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>date</code></td>
+<td style="text-align: left;"><code>DATE</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>type</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>category_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>company_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>insight</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>amount</code></td>
+<td style="text-align: left;"><code>AMOUNT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>avg_amount</code></td>
+<td style="text-align: left;"><code>AMOUNT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vendor_audit_schema"><code>VENDOR_AUDIT_SCHEMA</code></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column (<code>name</code>)</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Primary</th>
+<th style="text-align: left;">Required</th>
+<th style="text-align: left;">Editable</th>
+<th style="text-align: left;">Foreign Key</th>
+<th style="text-align: left;">Translatable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>company_id</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>type</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>total_transactions</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>amount</code></td>
+<td style="text-align: left;"><code>AMOUNT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>last_active</code></td>
+<td style="text-align: left;"><code>DATE</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>days_ago</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>status_summary</code></td>
+<td style="text-align: left;"><code>TEXT</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2-user-error-warning-validation-messages-localesjson">2. User Error, Warning &amp; Validation Messages (<code>locales/*.json</code>)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Translation Key</th>
+<th style="text-align: left;">Message (<code>en</code>)</th>
+<th style="text-align: left;">Message (<code>ja</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>auth.err_current_password_invalid</code></td>
+<td style="text-align: left;">Current password is incorrect.</td>
+<td style="text-align: left;">現在のパスワードが正しくありません。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>auth.err_generic</code></td>
+<td style="text-align: left;">Authentication error occurred. Please try again.</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>auth.err_invalid_credentials</code></td>
+<td style="text-align: left;">Invalid username or password.</td>
+<td style="text-align: left;">ユーザー名またはパスワードが正しくありません。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>auth.err_password_too_short</code></td>
+<td style="text-align: left;">Password must be at least 8 characters long.</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>auth.err_same_password</code></td>
+<td style="text-align: left;">New password must be different from the current password.</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>auth.err_username_too_short</code></td>
+<td style="text-align: left;">Username must be at least 2 characters long.</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dialogs.duplicate_title</code></td>
+<td style="text-align: left;">Duplicate Detected</td>
+<td style="text-align: left;">重複の検出</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dialogs.error_title</code></td>
+<td style="text-align: left;">Error</td>
+<td style="text-align: left;">エラー</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dialogs.export_error_title</code></td>
+<td style="text-align: left;">Export Error</td>
+<td style="text-align: left;">エクスポートエラー</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dialogs.invalid_file_type_title</code></td>
+<td style="text-align: left;">Invalid File Type</td>
+<td style="text-align: left;">無効なファイル形式</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dialogs.save_error_title</code></td>
+<td style="text-align: left;">Save Error</td>
+<td style="text-align: left;">保存エラー</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dialogs.warning_title</code></td>
+<td style="text-align: left;">Warning</td>
+<td style="text-align: left;">警告</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.amount_invalid</code></td>
+<td style="text-align: left;">Amount must be a valid number.</td>
+<td style="text-align: left;">金額は有効な数値である必要があります。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.amount_required</code></td>
+<td style="text-align: left;">Amount is required.</td>
+<td style="text-align: left;">金額は必須です。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.category_type_error</code></td>
+<td style="text-align: left;">Category {id} is used in {count} {table} rows but was changed to {new_type}.</td>
+<td style="text-align: left;">カテゴリ {id} は {table} の {count} 件の行で使用されていますが、{new_type} に変更されました。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.category_type_warning</code></td>
+<td style="text-align: left;">Category {id} is used in both EXPENSES and INCOME. Changing type to {new_type} may hide or invalidate rows.</td>
+<td style="text-align: left;">カテゴリ {id} は EXPENSES と INCOME の両方で使用されています。{new_type} に変更すると行が非表示または無効になる可能性があります。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.company_type_error</code></td>
+<td style="text-align: left;">Company {id} is used in {count} {table} rows but was changed to {new_type}.</td>
+<td style="text-align: left;">会社 {id} は {table} の {count} 件の行で使用されていますが、{new_type} に変更されました。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.company_type_warning</code></td>
+<td style="text-align: left;">Company {id} is used in both EXPENSES and INCOME. Changing type to {new_type} may hide or invalidate rows.</td>
+<td style="text-align: left;">会社 {id} は EXPENSES と INCOME の両方で使用されています。{new_type} に変更すると行が非表示または無効になる可能性があります。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.crud_delete_error</code></td>
+<td style="text-align: left;">Failed to delete record.</td>
+<td style="text-align: left;">レコードの削除に失敗しました。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.crud_insert_error</code></td>
+<td style="text-align: left;">Failed to add record.</td>
+<td style="text-align: left;">レコードの追加に失敗しました。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.crud_update_error</code></td>
+<td style="text-align: left;">Failed to update record.</td>
+<td style="text-align: left;">レコードの更新に失敗しました。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.date_invalid_format</code></td>
+<td style="text-align: left;">Invalid date format (YYYY-MM-DD required).</td>
+<td style="text-align: left;">日付の形式が無効です（YYYY-MM-DD形式で入力してください）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.date_required</code></td>
+<td style="text-align: left;">Date is required.</td>
+<td style="text-align: left;">日付は必須です。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.duplicate_confirmation</code></td>
+<td style="text-align: left;">Duplicate records detected.  Conflicting rows: {details}  Proceed with save?</td>
+<td style="text-align: left;">重複レコードが検出されました。  競合する行： {details}  このまま保存しますか？</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.duplicate_warning</code></td>
+<td style="text-align: left;">This entry appears to be a duplicate of an existing record.</td>
+<td style="text-align: left;">この項目は既存のレコードと重複している可能性があります。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.edit_translation_global_warning</code></td>
+<td style="text-align: left;">⚠ This is a shared dictionary item (Category / Company). Updating this translation changes how it displays across all transactions.</td>
+<td style="text-align: left;">⚠ これは共有辞書項目（カテゴリ / 会社）です。この翻訳を更新すると、すべての取引の表示に反映されます。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.error_load_view</code></td>
+<td style="text-align: left;">Failed to load view.</td>
+<td style="text-align: left;">ビューの読み込みに失敗しました。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.error_save</code></td>
+<td style="text-align: left;">Could not save changes.</td>
+<td style="text-align: left;">変更を保存できませんでした。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.error_unknown</code></td>
+<td style="text-align: left;">An unexpected error occurred.</td>
+<td style="text-align: left;">予期しないエラーが発生しました。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.export_csv_error</code></td>
+<td error="" style="text-align: left;">Error exporting to CSV:</td>
+<td error="" style="text-align: left;">CSVへのエクスポート中にエラーが発生しました：</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.export_pdf_error</code></td>
+<td error="" style="text-align: left;">Error exporting to PDF:</td>
+<td error="" style="text-align: left;">PDFへのエクスポート中にエラーが発生しました：</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.export_unexpected_error</code></td>
+<td error="" style="text-align: left;">Error during export:</td>
+<td error="" style="text-align: left;">エクスポート中にエラーが発生しました：</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.invalid_file_type</code></td>
+<td style="text-align: left;">Please choose CSV or PDF.</td>
+<td style="text-align: left;">CSVまたはPDFファイルを選択してください。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.pref_load_error</code></td>
+<td style="text-align: left;">Could not load user preferences.</td>
+<td style="text-align: left;">ユーザー設定を読み込めませんでした。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.save_error</code></td>
+<td error="" style="text-align: left;">Failed to save file:</td>
+<td error="" style="text-align: left;">ファイルの保存に失敗しました：</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.save_partial</code></td>
+<td style="text-align: left;">{ok} saved, {fail} failed due to validation.</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.table_errors</code></td>
+<td style="text-align: left;">There are {count} errors in the table.</td>
+<td style="text-align: left;">テーブル内に {count} 件のエラーがあります。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.table_warnings</code></td>
+<td style="text-align: left;">There are {count} warnings in the table.</td>
+<td style="text-align: left;">テーブル内に {count} 件の警告があります。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.tax_duplicate</code></td>
+<td style="text-align: left;">Duplicate tax code for this company and year.</td>
+<td style="text-align: left;">この会社と年度の税区分コードが重複しています。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.tax_required</code></td>
+<td style="text-align: left;">Tax code is required.</td>
+<td style="text-align: left;">税区分コードは必須です。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.tax_year_invalid</code></td>
+<td style="text-align: left;">Year must be a valid integer.</td>
+<td style="text-align: left;">年度は有効な整数である必要があります。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.tax_year_range</code></td>
+<td style="text-align: left;">Year must be between 1900 and 2100.</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.validation_errors</code></td>
+<td details="" style="text-align: left;">Cannot save due to the following errors:</td>
+<td details="" style="text-align: left;">以下のエラーがあるため保存できません：</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.validation_internal_error</code></td>
+<td style="text-align: left;">Internal error during validation.</td>
+<td style="text-align: left;">検証中に内部エラーが発生しました。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.validation_invalid_date</code></td>
+<td style="text-align: left;">Please enter a valid date.</td>
+<td style="text-align: left;">有効な日付を入力してください。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.validation_invalid_number</code></td>
+<td style="text-align: left;">Please enter a valid number.</td>
+<td style="text-align: left;">有効な数値を入力してください。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.validation_required</code></td>
+<td style="text-align: left;">This field is required.</td>
+<td style="text-align: left;">この項目は必須です。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages.validation_warnings</code></td>
+<td style="text-align: left;">The following issues require confirmation:  {details}  Do you want to continue?</td>
+<td style="text-align: left;">以下の項目について確認が必要です：  {details}  続行しますか？</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>notifications.all_save_failed</code></td>
+<td style="text-align: left;">❌ All changes failed to save.</td>
+<td style="text-align: left;">❌ すべての変更の保存に失敗しました。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>notifications.reload_failed</code></td>
+<td style="text-align: left;">❌ Failed to reload data</td>
+<td style="text-align: left;">❌ データの再読み込みに失敗しました</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>notifications.validation_complete_summary</code></td>
+<td style="text-align: left;">Validation complete — {errors} errors, {warnings} warnings.</td>
+<td style="text-align: left;">検証完了 — エラー {errors} 件、警告 {warnings} 件</td>
+</tr>
+</tbody>
+</table>
+<!-- AUTO-GEN:END -->
 
 
 
@@ -1983,7 +3067,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
-          <a href="../how-to/reports/" class="md-footer__link md-footer__link--prev" aria-label="Previous: View Reports">
+          <a href="../how-to/preferences-security/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Configure Preferences &amp; Security">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -1993,7 +3077,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                View Reports
+                Configure Preferences &amp; Security
               </div>
             </div>
           </a>
@@ -2023,7 +3107,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2026 Justyna (JNAtelier) — Built with Material for MkDocs
+      Copyright © 2026 JNAtelier — Built with Material for MkDocs
     </div>
   
   
@@ -2055,7 +3139,7 @@
       
       
     
-    <a href="https://linkedin.com" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/justyna-nakahara-a38747133/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"></path></svg>
     </a>
   

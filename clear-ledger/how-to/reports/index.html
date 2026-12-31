@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+        <meta name="description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
       
       
         <meta name="author" content="Justyna (JNAtelier)">
@@ -15,7 +15,7 @@
         <link rel="prev" href="../export-data/">
       
       
-        <link rel="next" href="../../reference/">
+        <link rel="next" href="../preferences-security/">
       
       
         
@@ -63,7 +63,7 @@
   
 <meta property="og:type" content="website">
 <meta property="og:title" content="View Reports - JNAtelier">
-<meta property="og:description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+<meta property="og:description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
 <meta property="og:image" content="https://github.io/assets/images/social/clear-ledger/how-to/reports.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -71,7 +71,7 @@
 <meta property="og:url" content="https://github.io/clear-ledger/how-to/reports/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:title" content="View Reports - JNAtelier">
-<meta property="twitter:description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+<meta property="twitter:description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
 <meta property="twitter:image" content="https://github.io/assets/images/social/clear-ledger/how-to/reports.png">
 <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -539,6 +539,8 @@
       
         
       
+        
+      
     
     
     
@@ -610,7 +612,7 @@
   <span class="md-ellipsis">
     
   
-    Add a New Entry
+    Add or Duplicate Entries
   
 
     
@@ -638,7 +640,7 @@
   <span class="md-ellipsis">
     
   
-    Edit or Delete an Entry
+    Edit or Delete Entries
   
 
     
@@ -666,7 +668,7 @@
   <span class="md-ellipsis">
     
   
-    Manage Categories
+    Manage Admin &amp; Diagnostics
   
 
     
@@ -694,7 +696,7 @@
   <span class="md-ellipsis">
     
   
-    Filter, Sort &amp; Search
+    Filter, Sort &amp; Customize Views
   
 
     
@@ -883,6 +885,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preferences-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configure Preferences &amp; Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1167,31 +1197,47 @@
 <li>Select <strong>Dashboard</strong> in the left sidebar of the <strong>Analysis</strong> view.</li>
 <li>Review the three top KPI cards (<strong>Income</strong>, <strong>Expenses</strong>, and <strong>Balance</strong>) formatted in your active currency.</li>
 <li>Hover over slices in the <strong>Expenses Structure</strong> donut chart or data points in the <strong>Balance Trend</strong> line chart to inspect exact values and percentages.</li>
-<li>Click the expand icon (<code>↗</code>) in the top-right corner of either chart card to open the chart in a resizable <strong>Detached Chart Window</strong> with an interactive category breakdown table or full historical timeline.</li>
+<li>
+<p>Click the expand icon (<code>↗</code>) in the top-right corner of either chart card to open the chart in a resizable <strong>Detached Chart Window</strong> with an interactive category breakdown table or full historical timeline.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/images/clear-ledger/overview-analysis.png" data-desc-position="bottom"><img alt="Analysis Dashboard with KPIs and Charts" src="../../../assets/images/clear-ledger/overview-analysis.png"></a></p>
+</li>
 </ol>
 <h2 id="2-monthly-summary-tables">2. Monthly Summary Tables</h2>
 <ol>
-<li>Select <strong>Tables</strong> in the left sidebar to switch between three tabbed monthly matrices:</li>
+<li>Select <strong>Tables</strong> in the left sidebar to switch between three tabbed monthly matrices:<ul>
 <li><strong>Income Breakdown</strong> — monthly totals per income stream plus grand totals.</li>
 <li><strong>Expenses by Category</strong> — monthly spending per category with red highlighting (<code>#FEF2F2</code>) whenever spending exceeds a category budget.</li>
 <li><strong>Monthly Balance Summary</strong> — monthly income, expenses, net surplus/deficit badge, and running cumulative balance.</li>
-<li>Scroll horizontally across months while the first label column remains frozen on the left for easy reading.</li>
+</ul>
+</li>
+<li>
+<p>Scroll horizontally across months while the first label column remains frozen on the left for easy reading.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/images/clear-ledger/analysis-monthly-tables.png" data-desc-position="bottom"><img alt="Monthly Summary Tables" src="../../../assets/images/clear-ledger/analysis-monthly-tables.png"></a></p>
+</li>
 </ol>
 <h2 id="3-financial-audit-anomaly-detection">3. Financial Audit (Anomaly Detection)</h2>
 <ol>
 <li>Select <strong>Financial Audit</strong> in the left sidebar.</li>
 <li>Review the top outlier KPI cards (<strong>Total Anomalies</strong>, <strong>Unusual Frequency</strong>, and <strong>Highest Outlier</strong> multiplier).</li>
-<li>Inspect the read-only audit grid for flagged transactions:</li>
+<li>Inspect the read-only audit grid for flagged transactions:<ul>
 <li><strong>Spending Spike</strong> — expense exceeding <code>2.5x</code> the category's historical average.</li>
 <li><strong>Budget Exceeded</strong> — category monthly total exceeding its configured budget.</li>
 <li><strong>Income Drop</strong> — income entry falling below <code>40%</code> of the category's historical average.</li>
-<li>Click <strong>Show Filters</strong> (<code>Ctrl+F</code>) to filter alerts by date range, category, company, or alert type.</li>
+</ul>
+</li>
+<li>
+<p>Click <strong>Show Filters</strong> (<code>Ctrl+F</code>) to filter alerts by date range, category, company, or alert type.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/images/clear-ledger/analysis-financial-audit.png" data-desc-position="bottom"><img alt="Financial Audit Anomaly Alerts" src="../../../assets/images/clear-ledger/analysis-financial-audit.png"></a></p>
+</li>
 </ol>
 <h2 id="4-payee-insights">4. Payee Insights</h2>
 <ol>
 <li>Select <strong>Payee Insights</strong> in the left sidebar.</li>
 <li>Review top summary cards for <strong>Total Payees</strong>, <strong>Top Expense Spot</strong>, and <strong>Top Income Source</strong>.</li>
-<li>Inspect the table for each company's relationship direction (<code>expense</code>, <code>income</code>, or <code>both</code>), total transaction count, cumulative money flow, last interaction date, and activity status (<code>Regular Location</code>, <code>Two-way Cashflow</code>, <code>Occasional Visit</code>, <code>Inactive / Dormant</code>).</li>
+<li>
+<p>Inspect the table for each company's relationship direction (<code>expense</code>, <code>income</code>, or <code>both</code>), total transaction count, cumulative money flow, last interaction date, and activity status (<code>Regular Location</code>, <code>Two-way Cashflow</code>, <code>Occasional Visit</code>, <code>Inactive / Dormant</code>).</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/images/clear-ledger/analysis-payee-insights.png" data-desc-position="bottom"><img alt="Payee Insights Overview" src="../../../assets/images/clear-ledger/analysis-payee-insights.png"></a></p>
+</li>
 </ol>
 <h2 id="expected-result">Expected Result</h2>
 <ul>
@@ -1249,13 +1295,13 @@
         
         
           
-          <a href="../../reference/" class="md-footer__link md-footer__link--next" aria-label="Next: Technical Reference">
+          <a href="../preferences-security/" class="md-footer__link md-footer__link--next" aria-label="Next: Configure Preferences &amp; Security">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Technical Reference
+                Configure Preferences &amp; Security
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -1272,7 +1318,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2026 Justyna (JNAtelier) — Built with Material for MkDocs
+      Copyright © 2026 JNAtelier — Built with Material for MkDocs
     </div>
   
   
@@ -1304,7 +1350,7 @@
       
       
     
-    <a href="https://linkedin.com" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/justyna-nakahara-a38747133/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"></path></svg>
     </a>
   

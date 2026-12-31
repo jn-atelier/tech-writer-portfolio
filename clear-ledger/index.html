@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+        <meta name="description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
       
       
         <meta name="author" content="Justyna (JNAtelier)">
@@ -63,7 +63,7 @@
   
 <meta property="og:type" content="website">
 <meta property="og:title" content="System Overview - JNAtelier">
-<meta property="og:description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+<meta property="og:description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
 <meta property="og:image" content="https://github.io/assets/images/social/clear-ledger/index.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -71,7 +71,7 @@
 <meta property="og:url" content="https://github.io/clear-ledger/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:title" content="System Overview - JNAtelier">
-<meta property="twitter:description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+<meta property="twitter:description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
 <meta property="twitter:image" content="https://github.io/assets/images/social/clear-ledger/index.png">
 <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -102,7 +102,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#clearledger-system-overview" class="md-skip">
+        <a href="#clearledger-system-overview-v321" class="md-skip">
           Skip to content
         </a>
       
@@ -537,6 +537,8 @@
       
         
       
+        
+      
     
     
     
@@ -608,7 +610,7 @@
   <span class="md-ellipsis">
     
   
-    Add a New Entry
+    Add or Duplicate Entries
   
 
     
@@ -636,7 +638,7 @@
   <span class="md-ellipsis">
     
   
-    Edit or Delete an Entry
+    Edit or Delete Entries
   
 
     
@@ -664,7 +666,7 @@
   <span class="md-ellipsis">
     
   
-    Manage Categories
+    Manage Admin &amp; Diagnostics
   
 
     
@@ -692,7 +694,7 @@
   <span class="md-ellipsis">
     
   
-    Filter, Sort &amp; Search
+    Filter, Sort &amp; Customize Views
   
 
     
@@ -749,6 +751,34 @@
     
   
     View Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="how-to/preferences-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configure Preferences &amp; Security
   
 
     
@@ -904,17 +934,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#data-grid-inline-editing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Data Grid &amp; Inline Editing
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -1037,17 +1056,21 @@
   
 
 
-<h1 id="clearledger-system-overview">ClearLedger — System Overview</h1>
-<p><strong>ClearLedger v3</strong> is a secure, bilingual (<strong>English / Japanese</strong>) desktop application for personal and small-business finance management, built with <strong>PyQt6</strong> and <strong>SQLCipher (AES-256)</strong>.</p>
-<p>This overview introduces the main interface, workspace modules, and localization workflow.</p>
+<!-- AUTO-VER:START --><h1 id="clearledger-system-overview-v321">ClearLedger — System Overview (<code>v3.2.1</code>)</h1>
+<!-- AUTO-VER:END -->
+
+<p><strong>ClearLedger</strong> is a secure, bilingual (<strong>English / Japanese</strong>) desktop application for personal and small-business finance management, built with <strong>PyQt6</strong> and <strong>SQLCipher (AES-256)</strong>.</p>
+<p>This overview introduces the main interface, <strong>Production / Demo</strong> environment isolation, workspace modules, and Single-ID bilingual localization workflow.</p>
 <div class="admonition info">
 <p class="admonition-title">Field Schemas &amp; Validation Rules</p>
 <p>Looking for exact column definitions, keyboard shortcuts, and validation constraints? See the <a href="reference/">Technical Reference</a>.</p>
 </div>
 <h2 id="1-main-interface-overview">1. Main Interface Overview</h2>
-<p>After signing in, the <strong>AppShell</strong> window presents a unified workspace with a top navigation bar, session badge (<code>👤 username</code> + <strong>Log Out</strong>), notification banner area, and active view container:</p>
+<p>Before entering the main workspace, the sign-in dialog lets you choose between the <strong>Production</strong> database and the isolated <strong>Demo (Sample Data)</strong> environment:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/auth-login-env-switcher.png" data-desc-position="bottom"><img alt="Sign-In Screen with Environment Switcher" src="../assets/images/clear-ledger/auth-login-env-switcher.png"></a></p>
+<p>After signing in, the <strong>AppShell</strong> window presents a unified workspace with a top navigation bar, optional <strong><code>DEMO</code></strong> environment indicator, session badge (<code>👤 username</code> + <strong>Log Out</strong>), notification banner area, and active view container:</p>
 <h3 id="navigation-bar">Navigation Bar</h3>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/navigation-bar.png" data-desc-position="bottom"><img alt="Top Navigation Bar" src="../assets/images/clear-ledger/navigation-bar.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/auth-demo-mode-header.png" data-desc-position="bottom"><img alt="Top Navigation Bar" src="../assets/images/clear-ledger/auth-demo-mode-header.png"></a></p>
 <p>Provides one-click switching between all five application modules:</p>
 <ul>
 <li><strong>Expenses</strong> — record and manage outgoing costs.</li>
@@ -1057,7 +1080,7 @@
 <li><strong>Preferences</strong> — customize user-scoped settings and update your password.</li>
 </ul>
 <h3 id="table-action-toolbar">Table Action Toolbar</h3>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/table-actions.png" data-desc-position="bottom"><img alt="Table Action Toolbar" src="../assets/images/clear-ledger/table-actions.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/overview-table-toolbar.png" data-desc-position="bottom"><img alt="Table Action Toolbar" src="../assets/images/clear-ledger/overview-table-toolbar.png"></a></p>
 <p>Every operational and administrative table shares a consistent top action bar:</p>
 <ul>
 <li><strong>Editing Locked / Editing Unlocked</strong> (<code>Ctrl+E</code>) — toggles edit mode to prevent accidental modifications.</li>
@@ -1068,7 +1091,7 @@
 <li><strong>Reset View</strong> (<code>Ctrl+Shift+R</code>) — restores default column order, smart column widths, sorting, and pagination without discarding unsaved data edits.</li>
 </ul>
 <h3 id="row-action-toolbar">Row Action Toolbar</h3>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/row-actions.png" data-desc-position="bottom"><img alt="Row Action Toolbar" src="../assets/images/clear-ledger/row-actions.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/overview-row-toolbar.png" data-desc-position="bottom"><img alt="Row Action Toolbar" src="../assets/images/clear-ledger/overview-row-toolbar.png"></a></p>
 <p>Unlocking a table (<strong>Editing Unlocked</strong>) reveals the row-level action bar below:</p>
 <ul>
 <li><strong>Save</strong> — validates all modified and new rows (including cross-table rules) and commits changes to the encrypted database.</li>
@@ -1076,8 +1099,6 @@
 <li><strong>Delete</strong> — deletes selected rows (and cleans up associated translations).</li>
 <li><strong>Discard</strong> — reverts all unsaved cell edits and removes unpersisted new rows.</li>
 </ul>
-<h3 id="data-grid-inline-editing">Data Grid &amp; Inline Editing</h3>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/table-view.png" data-desc-position="bottom"><img alt="Data Table View" src="../assets/images/clear-ledger/table-view.png"></a></p>
 <h2 id="2-operational-views-expenses-income">2. Operational Views (Expenses &amp; Income)</h2>
 <p><strong>Expenses</strong> and <strong>Income</strong> share an identical layout, schema structure, and interaction model:</p>
 <ul>
@@ -1086,18 +1107,19 @@
 <li><strong>Row Duplication (<code>Ctrl+C</code> / <code>Ctrl+V</code>):</strong> Copying a row captures both its field values and any cached EN/JA translations; pasting in edit mode creates a new row dated today with translations intact.</li>
 <li><strong>Context-Menu Translation Editor:</strong> Right-clicking any translatable cell (<strong>Description</strong>, <strong>Notes</strong>) or dictionary reference (<strong>Category</strong>, <strong>Company</strong>) lets you inspect or override <strong>English</strong> and <strong>Japanese</strong> translations directly.</li>
 </ul>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/expenses-view.png" data-desc-position="bottom"><img alt="Expenses View" src="../assets/images/clear-ledger/expenses-view.png"></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/income-view.png" data-desc-position="bottom"><img alt="Income View" src="../assets/images/clear-ledger/income-view.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/overview-expenses-en.png" data-desc-position="bottom"><img alt="Expenses View (English)" src="../assets/images/clear-ledger/overview-expenses-en.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/overview-expenses-ja.png" data-desc-position="bottom"><img alt="Expenses View (Japanese)" src="../assets/images/clear-ledger/overview-expenses-ja.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/overview-income.png" data-desc-position="bottom"><img alt="Income View" src="../assets/images/clear-ledger/overview-income.png"></a></p>
 <h2 id="3-configuration-view-admin">3. Configuration View (Admin)</h2>
 <p>The <strong>Admin</strong> view centralizes reference data and system diagnostics:</p>
 <ul>
 <li><strong>Metadata Selector:</strong> Switch between <strong>Categories</strong>, <strong>Companies</strong> (joined with <strong>Tax Codes</strong>), <strong>Users</strong>, <strong>User Settings</strong>, and <strong>Currencies</strong>.</li>
-<li><strong>Role-Based Access:</strong> Users with the <strong><code>admin</code></strong> role have full access to all five tables and the <strong>Log Viewer</strong>. Standard <strong><code>user</code></strong> accounts can manage <strong>Categories</strong>, <strong>Companies</strong>, and <strong>Currencies</strong>, while <strong>Users</strong>, <strong>User Settings</strong>, and <strong>Log Viewer</strong> remain restricted to administrators.</li>
+<li><strong>Role-Based Access &amp; Environment Policy:</strong> Users with the <strong><code>admin</code></strong> role have unrestricted access to all five tables, the <strong>Log Viewer</strong>, and both <strong>Production</strong> and <strong>Demo</strong> environments. Standard <strong><code>user</code></strong> accounts can manage <strong>Categories</strong>, <strong>Companies</strong>, and <strong>Currencies</strong>, while <strong>Users</strong>, <strong>User Settings</strong>, and <strong>Log Viewer</strong> remain restricted to administrators and environment access follows <code>user_env_access</code> (<code>both</code>, <code>prod_only</code>, or <code>demo_only</code>).</li>
 <li><strong>Validation Center:</strong> Runs full-table validation across any selected combination of operational and configuration tables and generates an exportable report (<code>.txt</code> or <code>.csv</code>).</li>
 <li><strong>Log Viewer:</strong> Streams color-coded application logs (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>) with live search, category checkboxes, date-range loading, and auto-refresh.</li>
 </ul>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/admin-panel-1.png" data-desc-position="bottom"><img alt="Admin Categories View" src="../assets/images/clear-ledger/admin-panel-1.png"></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/admin-panel-2.png" data-desc-position="bottom"><img alt="Admin Companies &amp; Tax Codes View" src="../assets/images/clear-ledger/admin-panel-2.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/overview-admin.png" data-desc-position="bottom"><img alt="Admin Overview" src="../assets/images/clear-ledger/overview-admin.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/admin-metadata-selector.png" data-desc-position="bottom"><img alt="Admin Metadata Selector" src="../assets/images/clear-ledger/admin-metadata-selector.png"></a></p>
 <h2 id="4-reporting-view-analysis">4. Reporting View (Analysis)</h2>
 <p>The <strong>Analysis</strong> view provides read-only financial intelligence organized into four sub-views via a left sidebar:</p>
 <ul>
@@ -1106,7 +1128,7 @@
 <li><strong>Financial Audit</strong> — flags spending spikes (<code>&gt; 2.5x</code> category average), budget overruns, and income drops (<code>&lt; 40%</code> category average) with KPI outlier badges.</li>
 <li><strong>Payee Insights</strong> — aggregates transaction frequency, total cash flow, last interaction date, and relationship direction (<code>expense</code>, <code>income</code>, <code>both</code>) per company.</li>
 </ul>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/analysis-view.png" data-desc-position="bottom"><img alt="Analysis Dashboard View" src="../assets/images/clear-ledger/analysis-view.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/overview-analysis.png" data-desc-position="bottom"><img alt="Analysis Dashboard Overview" src="../assets/images/clear-ledger/overview-analysis.png"></a></p>
 <h2 id="5-user-preferences-view-preferences">5. User Preferences View (Preferences)</h2>
 <p>Settings in <strong>Preferences</strong> are stored per user (<code>user_setting</code> table) and persist across sessions:</p>
 <ul>
@@ -1117,7 +1139,7 @@
 <li><strong>Theme &amp; Auto-Refresh</strong> — configures display theme and table refresh behavior.</li>
 <li><strong>Security (<code>Change Password…</code>)</strong> — allows any authenticated user to update their own Argon2id password after verifying their current password.</li>
 </ul>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/preferences-view.png" data-desc-position="bottom"><img alt="Preferences View" src="../assets/images/clear-ledger/preferences-view.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/images/clear-ledger/overview-preferences.png" data-desc-position="bottom"><img alt="Preferences Overview" src="../assets/images/clear-ledger/overview-preferences.png"></a></p>
 
 
 
@@ -1193,7 +1215,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2026 Justyna (JNAtelier) — Built with Material for MkDocs
+      Copyright © 2026 JNAtelier — Built with Material for MkDocs
     </div>
   
   
@@ -1225,7 +1247,7 @@
       
       
     
-    <a href="https://linkedin.com" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/justyna-nakahara-a38747133/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"></path></svg>
     </a>
   

@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+        <meta name="description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
       
       
         <meta name="author" content="Justyna (JNAtelier)">
@@ -26,7 +26,7 @@
     
     
       
-        <title>Filter, Sort &amp; Search - JNAtelier</title>
+        <title>Filter, Sort &amp; Customize Views - JNAtelier</title>
       
     
     
@@ -62,16 +62,16 @@
     
   
 <meta property="og:type" content="website">
-<meta property="og:title" content="Filter, Sort &amp; Search - JNAtelier">
-<meta property="og:description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+<meta property="og:title" content="Filter, Sort &amp; Customize Views - JNAtelier">
+<meta property="og:description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
 <meta property="og:image" content="https://github.io/assets/images/social/clear-ledger/how-to/filter-search.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://github.io/clear-ledger/how-to/filter-search/">
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="Filter, Sort &amp; Search - JNAtelier">
-<meta property="twitter:description" content="Technical Documentation, Product Case Studies &amp; Quality Assurance Portfolio by Justyna (JNAtelier).">
+<meta property="twitter:title" content="Filter, Sort &amp; Customize Views - JNAtelier">
+<meta property="twitter:description" content="Technical Documentation, Information Architecture &amp; Product Case Studies by Justyna (JNAtelier).">
 <meta property="twitter:image" content="https://github.io/assets/images/social/clear-ledger/how-to/filter-search.png">
 <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -102,7 +102,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#how-to-filter-sort-search" class="md-skip">
+        <a href="#how-to-filter-sort-customize-views" class="md-skip">
           Skip to content
         </a>
       
@@ -136,7 +136,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Filter, Sort &amp; Search
+              Filter, Sort &amp; Customize Views
             
           </span>
         </div>
@@ -539,6 +539,8 @@
       
         
       
+        
+      
     
     
     
@@ -610,7 +612,7 @@
   <span class="md-ellipsis">
     
   
-    Add a New Entry
+    Add or Duplicate Entries
   
 
     
@@ -638,7 +640,7 @@
   <span class="md-ellipsis">
     
   
-    Edit or Delete an Entry
+    Edit or Delete Entries
   
 
     
@@ -666,7 +668,7 @@
   <span class="md-ellipsis">
     
   
-    Manage Categories
+    Manage Admin &amp; Diagnostics
   
 
     
@@ -703,7 +705,7 @@
   <span class="md-ellipsis">
     
   
-    Filter, Sort &amp; Search
+    Filter, Sort &amp; Customize Views
   
 
     
@@ -721,7 +723,7 @@
   <span class="md-ellipsis">
     
   
-    Filter, Sort &amp; Search
+    Filter, Sort &amp; Customize Views
   
 
     
@@ -780,10 +782,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sort-customize-columns" class="md-nav__link">
+  <a href="#sort-customize-column-layout" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sort &amp; Customize Columns
+        Sort &amp; Customize Column Layout
       
     </span>
   </a>
@@ -853,6 +855,34 @@
     
   
     View Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preferences-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configure Preferences &amp; Security
   
 
     
@@ -997,10 +1027,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sort-customize-columns" class="md-nav__link">
+  <a href="#sort-customize-column-layout" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sort &amp; Customize Columns
+        Sort &amp; Customize Column Layout
       
     </span>
   </a>
@@ -1109,10 +1139,10 @@
   
 
 
-<h1 id="how-to-filter-sort-search">How to Filter, Sort &amp; Search</h1>
-<p>This guide explains how to narrow down large transaction tables and customize column layouts in <strong>ClearLedger v3</strong>.</p>
+<h1 id="how-to-filter-sort-customize-views">How to Filter, Sort &amp; Customize Views</h1>
+<p>This guide explains how to narrow down large transaction tables, sort records, and customize column layouts in <strong>ClearLedger v3</strong>.</p>
 <h2 id="purpose">Purpose</h2>
-<p>Locate specific transactions quickly using multi-column semantic filters, date-range pickers, and sorting without modifying stored records.</p>
+<p>Locate specific transactions quickly using multi-column semantic filters, date-range pickers, sorting, and column visibility controls without modifying stored records.</p>
 <h2 id="preconditions">Preconditions</h2>
 <ul>
 <li>You are on any table view (<strong>Expenses</strong>, <strong>Income</strong>, <strong>Admin</strong>, <strong>Financial Audit</strong>, or <strong>Payee Insights</strong>).</li>
@@ -1120,22 +1150,36 @@
 <h2 id="filter-records-by-column">Filter Records by Column</h2>
 <ol>
 <li>Click <strong>Show Filters</strong> in the table action toolbar (or press <code>Ctrl+F</code>) to expand the column filter bar.</li>
-<li>Enter or select criteria in one or more filter controls:</li>
+<li>
+<p>Enter or select criteria in one or more filter controls:</p>
+<ul>
 <li><strong>Date Range (<code>From:</code> / <code>To:</code>):</strong> Click either date input to open the custom calendar popup and pick start and end dates.</li>
 <li><strong>Searchable Dropdowns (<code>Category</code>, <code>Company</code>, <code>Tax Code</code>):</strong> Select a value from the list or type to filter options case-insensitively.</li>
 <li><strong>Text &amp; Amount Fields (<code>Description</code>, <code>Invoice No.</code>, <code>Amount</code>, <code>Notes</code>):</strong> Type any substring to filter matching rows instantaneously.</li>
-<li>Combine multiple column filters simultaneously; pagination updates automatically to reflect the matching subset.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/images/clear-ledger/howto-filter-bar.png" data-desc-position="bottom"><img alt="Multi-Column Filter Bar" src="../../../assets/images/clear-ledger/howto-filter-bar.png"></a></p>
+</li>
+<li>
+<p>Combine multiple column filters simultaneously; pagination updates automatically to reflect the matching subset.</p>
+</li>
 <li>Click <strong>Clear Filters</strong> in the toolbar to remove all active filters and restore the full dataset.</li>
 </ol>
-<h2 id="sort-customize-columns">Sort &amp; Customize Columns</h2>
-<ul>
+<h2 id="sort-customize-column-layout">Sort &amp; Customize Column Layout</h2>
+<ol>
 <li><strong>Sort by Column:</strong> Click any column header to toggle ascending or descending sort order (defaults to <strong>Date</strong> descending).</li>
-<li><strong>Show / Hide Columns:</strong> Click <strong>Columns</strong> (<code>Ctrl+Shift+C</code>) to toggle visibility for individual columns.</li>
-<li><strong>Reset Table Layout:</strong> Click <strong>Reset View</strong> (<code>Ctrl+Shift+R</code>) to restore default column widths, visibility, order, sorting, and pagination without discarding unsaved data changes.</li>
-</ul>
+<li>
+<p><strong>Show or Hide Columns (<code>Columns</code>):</strong> Click <strong>Columns</strong> in the table action toolbar (or press <code>Ctrl+Shift+C</code>) to open the <strong>Select Columns</strong> dialog, check or uncheck individual fields, and confirm your layout.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/images/clear-ledger/howto-column-selector.png" data-desc-position="bottom"><img alt="Select Columns Visibility Dialog" src="../../../assets/images/clear-ledger/howto-column-selector.png"></a></p>
+</li>
+<li>
+<p><strong>Reorder or Resize Columns:</strong> Drag column headers horizontally to reorder columns, or drag column borders to adjust widths.</p>
+</li>
+<li><strong>Reset Table Layout (<code>Reset View</code>):</strong> Click <strong>Reset View</strong> (<code>Ctrl+Shift+R</code>) to restore default column widths, visibility, order, sorting, and pagination without discarding unsaved data edits.</li>
+</ol>
 <h2 id="expected-result">Expected Result</h2>
 <ul>
 <li>Displayed rows and pagination counts update immediately to match your active filters and sort order.</li>
+<li>Hidden columns are excluded from both the table view and subsequent <strong>Export</strong> operations until restored.</li>
 </ul>
 
 
@@ -1172,7 +1216,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
-          <a href="../categories/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Manage Categories">
+          <a href="../categories/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Manage Admin &amp; Diagnostics">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -1182,7 +1226,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Manage Categories
+                Manage Admin &amp; Diagnostics
               </div>
             </div>
           </a>
@@ -1212,7 +1256,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2026 Justyna (JNAtelier) — Built with Material for MkDocs
+      Copyright © 2026 JNAtelier — Built with Material for MkDocs
     </div>
   
   
@@ -1244,7 +1288,7 @@
       
       
     
-    <a href="https://linkedin.com" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+    <a href="https://www.linkedin.com/in/justyna-nakahara-a38747133/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"></path></svg>
     </a>
   
